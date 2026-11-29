@@ -38,7 +38,7 @@
   {{ $used := slice }}
   {{ range $entries }}{{ range .Params.tags }}{{ $used = $used | append . }}{{ end }}{{ end }}
   {{ $used = $used | uniq | sort }}
-  {{ $groups := site.Data.tag_groups.group }}
+  {{ $groups := hugo.Data.tag_groups.group }}
   {{ $listed := slice }}
   {{ range $groups }}{{ $listed = $listed | append .tags }}{{ end }}
   {{ $groups = $groups | append (dict "name" "unlisted" "tags" (complement $listed $used)) }}

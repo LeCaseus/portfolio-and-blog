@@ -30,6 +30,8 @@
 <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .Permalink }}" title="{{ $.Title }}" />{{ end }}{{ end }}
 {{ with .Site.GetPage "/photos" }}{{ with .OutputFormats.Get "atom" }}
 <link rel="alternate" type="application/atom+xml" title="Chezter's Photos" href="{{ .Permalink }}" />{{ end }}{{ end }}
+<link rel="authorization_endpoint" href="https://indieauth.com/auth">
+<link rel="token_endpoint" href="https://tokens.indieauth.com/token">
 <script>
   (function () {
     var loaded = false;
