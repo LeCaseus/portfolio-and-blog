@@ -699,6 +699,15 @@ body[data-shell="dashboard"] {
   color: var(--signal);
 }
 
+.hero_eyebrow time {
+  padding: 1px 7px;
+  border: var(--border_soft);
+  border-radius: 2px;
+  color: var(--yellow);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .hero_intro h1 {
   margin: 0;
   font-family: var(--pixel_display);
@@ -2729,6 +2738,7 @@ body[data-shell="dashboard"] {
 /* ---------- dark theme glow ---------- */
 
 .hero_title_accent,
+.hero_eyebrow time,
 .nav_link:hover .nav_link_index,
 .nav_link:hover .nav_link_label,
 .nav_link.is_active .nav_link_index,

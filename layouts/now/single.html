@@ -1,0 +1,69 @@
+{{ define "main" }}
+
+<section class="hero_intro" id="top" data-screen-label="08 Now">
+  {{ $updated := (os.Stat "layouts/now/single.html").ModTime }}
+  <div class="hero_eyebrow">0x0008 · <span>ELECTRODES CONNECTED</span> · LEAD II · UPDATED <time
+      data-iso='{{ $updated.Format "2006-01-02T15:04:05Z07:00" }}'>{{ $updated.Format "2 Jan 2006, 15:04" }}</time>
+  </div>
+  <h1>CURRENT<br /><span class="hero_title_accent">VITALS<span class="hero_title_cursor">_</span></span></h1>
+  <div class="intro_box">
+    <div class="panel_label">// RECORD LOG</div>
+    <p>
+      Most websites have an "about" page that tells you who the person is and where they come from, and a "contact" page
+      that tells you how to reach them. Personal sites like mine often add a "now" page too, which says what the person
+      is focused on at this point in their life. You can check people's pages <a href="https://nownownow.com/">here</a>.
+    </p>
+  </div>
+</section>
+
+<section class="page_section" id="now">
+  <div class="channel_label"><span class="channel_label_line"></span><span>CH-08.1</span><strong>RIGHT&nbsp;NOW</strong>
+  </div>
+  <div class="section_prose">
+    <p>
+      Lately, I would find my mornings to be filled with intriguing mysteries as early as I would wake up at 4:00 AM.
+      Often wondering why my music server refuses to play my morning playlist, or why my RSS feeder hadn't updated since
+      last night, it turns out that my homelab had decided to go to sleep while I was, in fact, doing just the same.
+    </p>
+    <p>
+      Having recently left behind the algorithmic noise and performative theatrics of mainstream social media meant that
+      I am now trading my convenience for data and content ownership--which means being the only person on call when an
+      automated system update suddenly breaks a config file, shutting down the whole network!
+    </p>
+    <p>
+      Most of my afternoons would be spent here inside the heart of my personal site where I would be acting a digital
+      bouncer as I try to refactor my backend for performance. Right now, a puzzling predicament revolves around keeping
+      aggressive LLM scrapers off my front porch without accidentally locking out the good neighbors, such as incoming
+      webmentions and RSS feeders.
+    </p>
+    <p>
+      On the whiteboard in my head, I’m weighing two futures for how I read and publish my content: either (one) wiring
+      up the Microsub and Micropub specs directly into <em>Lorekeeper</em> on top of my existing hand-made webmention
+      receiver, or (two) keeping the core small by bolting on Aperture and Monocle. Yet somewhere in the background, my
+      Miniflux service is waiting to see if it finally gets to rest.
+    </p>
+    <p>
+      When the terminal finally closes, I trade one kind of world-building for another, and that means zoning transit
+      lines in <em>Cities: Skylines</em>, wandering through <em>Guild Wars 2</em> or the heavy, existential dread of
+      <em>SOMA</em>, or drifting back into <em>GTA IV</em> and <em>Minecraft</em>.
+    </p>
+    <p>
+      All of which happens to a rotating soundtrack of indie albums--<em>The New Abnormal</em>, <em>Tourist
+        History</em>, <em>Synthetica</em>, IV of Spades’ <em>Andalucia</em>, <em>Breach: Digital Remains</em>--though
+      lately, I’ve been falling down a rabbit hole of 80s Japanese and Pinoy City Pop.
+    </p>
+    <p>
+      I don't have all the architecture figured out yet, just a stack of creative non-fiction drafts, a humming home
+      server, and the slow, satisfying work of building a digital home that actually belongs to me.
+    </p>
+    <p>
+      All of which sums up my 2026.
+    </p>
+  </div>
+</section>
+
+{{ end }}
+
+{{ define "scripts" }}
+<script type="module" src="/now.js"></script>
+{{ end }}
