@@ -45,6 +45,21 @@
   .project_stats {
     min-width: 0;
   }
+
+  .module_grid {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+
+  .module_grid > .channel_label {
+    margin-bottom: -16px;
+  }
+
+  .module_half,
+  .module_two_thirds,
+  .module_third {
+    grid-column: auto;
+  }
 }
 
 @media (max-width: 49.25em) {
@@ -60,7 +75,7 @@
     --content_width: 402px; /* fits from 430px */
   }
 
-  body[data-shell="dashboard"] {
+  body[data-shell='dashboard'] {
     gap: 8px;
     padding: 8px 0;
   }
@@ -148,16 +163,25 @@
     letter-spacing: 0.1em;
   }
 
-  .channel_label_line {
-    width: 16px;
-  }
-
-  .section_head_note {
+  .section_head_note,
+  .channel_label_note {
     display: none;
   }
 
-  .section_prose {
-    width: 100%;
+  .prose_page {
+    text-align: left;
+  }
+
+  .prose_page .command_heading ~ p {
+    padding-left: 12px;
+  }
+
+  .info_table_row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .info_table_value {
     text-align: left;
   }
 
@@ -170,7 +194,7 @@
   }
 
   .link_list_mobile_arrow .link_list_path::after {
-    content: "↗";
+    content: '↗';
     font-size: var(--text_md);
   }
 
@@ -203,13 +227,18 @@
   }
 
   .terminal {
-    padding: 20px 16px;
+    padding: 16px 14px;
     line-height: 1.8;
     word-break: break-word;
   }
 
-  .terminal_output {
+  .terminal_output,
+  .info_table {
     padding-left: 12px;
+  }
+
+  .ls_details {
+    display: none;
   }
 
   .project_stats {
@@ -235,18 +264,18 @@
     white-space: nowrap;
   }
 
-  .note_tag_list {
+  .tag_dropdown_popover .tag_list {
     max-width: var(--content_width);
   }
 
-  .note_back_row {
+  .link_row {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
     word-break: break-all;
   }
 
-  .note_back_row_dot {
+  .link_row .dot {
     display: none;
   }
 
@@ -254,9 +283,7 @@
     width: 100%;
   }
 
-  .message_form_row input,
-  .message_form_row textarea,
-  .blog_search_input {
+  .field {
     font-size: 16px;
   }
 
@@ -291,7 +318,7 @@
   }
 
   .post_meta_tag,
-  .post_meta_tag ~ .post_meta_dot {
+  .post_meta_tag ~ .dot {
     display: none;
   }
 
@@ -307,21 +334,15 @@
     margin-top: 8px;
   }
 
-  .post_body {
+  .prose_post {
     margin-top: 12px;
     font-size: 16px;
   }
 
-  .post_footer {
-    flex-direction: column;
-    gap: 8px;
+  .link_row_centered {
+    align-items: center;
     margin-top: 32px;
     text-align: center;
-    word-break: break-all;
-  }
-
-  .post_footer_dot {
-    display: none;
   }
 }
 
@@ -340,7 +361,7 @@
 /* ---------- short screens (landscape phones) ---------- */
 
 @media (max-height: 600px) {
-  body[data-shell="dashboard"] {
+  body[data-shell='dashboard'] {
     gap: 8px;
     padding: 8px;
   }

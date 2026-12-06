@@ -3,7 +3,7 @@
 <section class="hero_intro" id="top" data-screen-label="11 Guestbook">
   <div class="hero_eyebrow">0x0011 · <span>ELECTRODES CONNECTED</span> · LEAD II</div>
   <h1>OUTBOUND<br /><span class="hero_title_accent">PATIENTS<span class="hero_title_cursor">_</span></span></h1>
-  <div class="intro_box">
+  <div class="intro_box links_underline">
     <div class="panel_label">// RECORD LOG</div>
     <p>
       This is a self-hosted guestbook page. All entries are sent to my personal server wherein I will be notified via
@@ -14,20 +14,20 @@
 </section>
 
 <section class="page_section" id="sign">
-  <div class="channel_label"><span class="channel_label_line"></span><span>CH-11.1</span><strong>ADD&nbsp;ENTRY</strong>
+  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-11.1</span><strong>ADD&nbsp;ENTRY</strong>
   </div>
   <form class="message_form" data-gb-form novalidate>
     <div class="message_form_row">
       <label for="gb-name">name <span class="message_form_optional">optional</span></label>
-      <input type="text" id="gb-name" name="name" maxlength="80" autocomplete="name" />
+      <input class="field" type="text" id="gb-name" name="name" maxlength="80" autocomplete="name" />
     </div>
     <div class="message_form_row">
       <label for="gb-website">website <span class="message_form_optional">optional</span></label>
-      <input type="url" id="gb-website" name="website" maxlength="200" placeholder="https://" autocomplete="url" />
+      <input class="field" type="url" id="gb-website" name="website" maxlength="200" placeholder="https://" autocomplete="url" />
     </div>
     <div class="message_form_row">
       <label for="gb-message">message</label>
-      <textarea id="gb-message" name="message" maxlength="1000" rows="5" required></textarea>
+      <textarea class="field" id="gb-message" name="message" maxlength="1000" rows="5" required></textarea>
       <div class="message_form_char_count"><span>0</span> / 1000</div>
     </div>
     <div class="message_form_actions">
@@ -38,7 +38,7 @@
 </section>
 
 <section class="page_section" id="entries">
-  <div class="channel_label"><span class="channel_label_line"></span><span>CH-11.2</span><strong>ANNOTATIONS</strong>
+  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-11.2</span><strong>ANNOTATIONS</strong>
   </div>
   <div class="message_list_header"><span data-gb-entry-count>—</span> entries on file</div>
   <ul class="message_list" data-gb-entries>

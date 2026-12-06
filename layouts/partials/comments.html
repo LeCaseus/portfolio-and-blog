@@ -10,16 +10,16 @@
     <form class="message_form" data-comments-form novalidate>
       <div class="message_form_row">
         <label for="comment-name">name <span class="message_form_optional">optional</span></label>
-        <input type="text" id="comment-name" name="name" maxlength="80" autocomplete="name" />
+        <input class="field" type="text" id="comment-name" name="name" maxlength="80" autocomplete="name" />
       </div>
       <div class="message_form_row">
         <label for="comment-website">website <span class="message_form_optional">optional</span></label>
-        <input type="url" id="comment-website" name="website" maxlength="200" placeholder="https://"
+        <input class="field" type="url" id="comment-website" name="website" maxlength="200" placeholder="https://"
           autocomplete="url" />
       </div>
       <div class="message_form_row">
         <label for="comment-message">comment</label>
-        <textarea id="comment-message" name="message" maxlength="1000" rows="4" required></textarea>
+        <textarea class="field" id="comment-message" name="message" maxlength="1000" rows="4" required></textarea>
         <div class="message_form_char_count"><span>0</span> / 1000</div>
       </div>
       <div class="message_form_actions">
@@ -28,7 +28,7 @@
       </div>
     </form>
   </div>
-  <div class="section_prose">
+  <div class="prose prose_page links_solid">
     <p>
       thoughts on this? drop a comment above, or email me at
       <code>{{ site.Params.contactEmail }}</code>

@@ -1,7 +1,7 @@
 {{ define "main" }}
 
 <section class="page_section" id="entry">
-  <div class="channel_label"><span class="channel_label_line"></span><span>CH-04.2</span><strong>THREAD</strong></div>
+  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-04.2</span><strong>THREAD</strong></div>
   <article class="h-entry note_card" data-kind='{{ .Params.entry_kind | default "note" }}'>
     <div class="note_card_header">
       {{ partial "note-author.html" . }}
@@ -14,19 +14,19 @@
           title='{{ .Date.Format "2 January 2006, 15:04" }}'>{{ .Date.Format "2 January 2006, 15:04" }}</time>
       </span>
     </div>
-    <div class="e-content note_card_body">
+    <div class="e-content prose prose_note links_dotted">
       {{ .Content }}
     </div>
     {{ partial "note-kind.html" . }}
     {{ with .Params.tags }}
-    <div class="note_card_tags">{{ range . }}<span class="p-category" data-tag="{{ . }}">{{ . }}</span>{{ end }}</div>
+    <div class="tag_row">{{ range . }}<span class="p-category" data-tag="{{ . }}">{{ . }}</span>{{ end }}</div>
     {{ end }}
   </article>
-  <div class="note_back_row">
+  <div class="link_row links_quiet">
     <a class="u-url u-uid" href="{{ .Permalink }}">{{ .Permalink }}</a>
-    <span class="note_back_row_dot" aria-hidden="true"></span>
+    <span class="dot" aria-hidden="true"></span>
     <a class="p-author h-card" href="https://cheztervargas.com/">Chezter Vargas</a>
-    <span class="note_back_row_dot" aria-hidden="true"></span>
+    <span class="dot" aria-hidden="true"></span>
     <a href="/notes">go back</a>
   </div>
 </section>

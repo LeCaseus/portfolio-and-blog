@@ -3,39 +3,88 @@
 <section class="hero_intro" id="top" data-screen-label="13 Subscribe">
   <div class="hero_eyebrow">0x0013 · <span>ELECTRODES CONNECTED</span> · LEAD II</div>
   <h1>FOLLOW-UP<br /><span class="hero_title_accent">APPOINTMENTS<span class="hero_title_cursor">_</span></span></h1>
-  <div class="intro_box">
+  <div class="intro_box links_underline">
     <div class="panel_label">// RECORD LOG</div>
     <p>
       Take one... Take two... Take all if you prefer it that way? Here are my different RSS and Atom Feeds for your
-      personal use. I do not mainly encourage Atom since I only use that for my automated POSSE syndication to another
+      personal use. I don't mainly encourage Atom since I only use that for my automated POSSE syndication to another
       silo, but if you prefer that, then I'm not one to stop you.
     </p>
   </div>
 </section>
 
-<section class="page_section" id="feeds">
-  <div class="channel_label"><span class="channel_label_line"></span><span>CH-13.1</span><strong>FEEDS</strong></div>
-  {{ $feeds := slice
-  (dict "id" "firehose-rss" "name" "firehose" "page" site.Home "format" "rss" "size" "1.2K" "date" "Nov 26 22:24")
-  (dict "id" "blog-rss" "name" "blog" "page" (site.GetPage "/posts") "format" "rss" "size" "0.8K" "date" "Nov 25 18:42")
-  (dict "id" "notes-rss" "name" "notes" "page" (site.GetPage "/notes") "format" "rss" "size" "0.9K" "date"
-  "Nov 24 09:16")
-  (dict "id" "blog-atom" "name" "blog" "page" (site.GetPage "/posts") "format" "atom" "size" "0.7K" "date"
-  "Nov 26 21:08")
-  (dict "id" "photos-atom" "name" "photos" "page" (site.GetPage "/photos") "format" "atom" "size" "0.4K" "date"
-  "Nov 23 14:32")
-  }}
-  <div class="terminal" role="region" aria-label="Feeds terminal">
+{{ $feeds := slice
+(dict "id" "firehose-rss" "name" "firehose" "page" site.Home "format" "rss")
+(dict "id" "blog-rss" "name" "blog" "page" (site.GetPage "/posts") "format" "rss")
+(dict "id" "notes-rss" "name" "notes" "page" (site.GetPage "/notes") "format" "rss")
+(dict "id" "blog-atom" "name" "blog" "page" (site.GetPage "/posts") "format" "atom")
+(dict "id" "photos-atom" "name" "photos" "page" (site.GetPage "/photos") "format" "atom")
+}}
+
+<section id="feeds">
+  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-13.1</span><strong>FEEDS</strong><span
+      class="channel_label_note">// five ways to follow along</span></div>
+  <div class="terminal terminal_flush" role="region" aria-label="Feeds terminal">
     <span class="terminal_command"><span class="terminal_prompt">$</span> ls -lAh ./feeds</span>
-    <span class="terminal_output">total 4.0K</span>
+    <span class="terminal_output">total 0</span>
     {{ range $feeds }}
-    {{ $url := (.page.OutputFormats.Get .format).Permalink }}
-    {{ $filename := printf "%s.%s" .name .format }}
-    <span class="terminal_output">-rw-r--r--. 1 lecaseus lecaseus {{ .size }} {{ .date }} <a href="{{ $url }}"
-        data-umami-event="feed-click" data-umami-event-feed="{{ .id }}">{{ $filename }}</a></span>
+    {{ $output := .page.OutputFormats.Get .format }}
+    <span class="terminal_output"><span class="ls_details">lrwxrwxrwx. 1 lecaseus lecaseus {{ len $output.RelPermalink
+        }} {{ .page.Lastmod.Format "Jan _2 15:04" }}</span> <a class="ls_link" href="{{ $output.Permalink }}"
+        data-umami-event="feed-click" data-umami-event-feed="{{ .id }}">{{ .name }}.{{ .format }}</a> <span
+        class="ls_target">-&gt; {{ $output.RelPermalink }}</span></span>
     {{ end }}
-    <span class="terminal_command"><span class="terminal_prompt">$</span><span class="terminal_cursor"></span></span>
   </div>
+</section>
+
+<section class="module_grid" id="readme-and-contents">
+  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-13.2</span><strong>PUBLIC
+      INFORMATION</strong><span class="channel_label_note">// which one to pick, and what's in each</span></div>
+  <div class="module_half" id="readme">
+    <div class="prose prose_page links_solid">
+      <h2 class="command_heading">cat ./README.md</h2>
+      <p>A feed is a plain file that lists what I've published, newest first. A feed reader checks it for you and shows
+        anything new, so nothing needs to remind you that I exist.</p>
+      <p>If you only want one, take the firehose. It carries blog posts and notes together, which is everything I
+        publish except photos. The blog feed holds only the long posts and the notes feed only the short ones. Each
+        entry comes with its full text, so your reader shouldn't need to send you here to finish reading.</p>
+      <p>New to feeds? Paste one of the links above into your reader's add-feed box. Most readers will also find the
+        right feed on their own if you give them cheztervargas.com instead.</p>
+      <p>I read mine through Miniflux, which runs on the same laptop as this site. If a feed stops updating, the laptop
+        has probably gone into its coma, so give it a few minutes before assuming I've vanished.</p>
+    </div>
+  </div>
+  <div class="module_half" id="contents">
+    <div class="terminal terminal_flush" role="region" aria-label="Feed contents">
+      <span class="terminal_command"><span class="terminal_prompt">$</span> cat ./contents.txt</span>
+      <dl class="info_table">
+        <div class="info_table_row">
+          <dt class="info_table_label">firehose.rss</dt>
+          <dd class="info_table_value">posts and notes</dd>
+        </div>
+        <div class="info_table_row">
+          <dt class="info_table_label">blog.rss</dt>
+          <dd class="info_table_value">posts</dd>
+        </div>
+        <div class="info_table_row">
+          <dt class="info_table_label">notes.rss</dt>
+          <dd class="info_table_value">notes</dd>
+        </div>
+        <div class="info_table_row">
+          <dt class="info_table_label">blog.atom</dt>
+          <dd class="info_table_value">posts, for syndication</dd>
+        </div>
+        <div class="info_table_row">
+          <dt class="info_table_label">photos.atom</dt>
+          <dd class="info_table_value">photos, for syndication</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section aria-hidden="true">
+  <div class="command_heading">end transmission.<span class="terminal_cursor"></span></div>
 </section>
 
 {{ end }}

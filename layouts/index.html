@@ -14,7 +14,7 @@
       <canvas></canvas>
     </div>
   </div>
-  <div class="intro_box h-card">
+  <div class="intro_box links_underline h-card">
     <div class="panel_label">// RECORD LOG</div>
     <img class="u-photo" src="/assets/face.jpg" alt="" loading="lazy" decoding="async" hidden />
     <a href="https://cheztervargas.com/" class="p-name u-url" hidden>Chezter Vargas</a>
@@ -33,7 +33,7 @@
 </section>
 
 <section id="buttons" data-screen-label="1.1 Buttons">
-  <div class="channel_label"><span class="channel_label_line"></span><span>CH-01.1</span><strong>88x31 BUTTONS</strong>
+  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-01.1</span><strong>88x31 BUTTONS</strong>
   </div>
   <ul class="button_wall">
     <li><a href="https://cheztervargas.com/"><img src="/assets/site_button/site_button.gif" alt="My own site button"
@@ -59,7 +59,7 @@
 
 <section id="log" data-screen-label="1.2 Kernel log">
   <div class="section_head">
-    <div class="channel_label"><span class="channel_label_line"></span><span>CH-01.2</span><strong>LATEST
+    <div class="channel_label"><span class="channel_label_marker"></span><span>CH-01.2</span><strong>LATEST
         ENTRIES</strong></div>
     <div class="section_head_note">// recent blogs and notes</div>
   </div>
@@ -75,9 +75,9 @@
         <div class="log_entry_time" data-iso='{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}'
           title='{{ .Date.Format "2 January 2006, 15:04" }}'>{{ .Date.Format "2 Jan 2006" }}</div>
         <div class="level_badge" data-lvl="{{ $lvl }}">{{ $lvl }}</div>
-        <div class="log_entry_message">
+        <div class="log_entry_message links_dotted">
           <p class="log_entry_text"><a href="{{ .RelPermalink }}">{{ $msg }}</a></p>
-          {{ with .Params.tags }}<div class="log_entry_tags">{{ range . }}<span data-tag="{{ . }}">{{ . }}</span>{{ end
+          {{ with .Params.tags }}<div class="tag_row">{{ range . }}<span data-tag="{{ . }}">{{ . }}</span>{{ end
             }}</div>{{ end }}
         </div>
       </div>

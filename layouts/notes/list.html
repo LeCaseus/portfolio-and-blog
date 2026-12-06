@@ -3,7 +3,7 @@
 <section class="hero_intro" id="top" data-screen-label="04 Notes">
   <div class="hero_eyebrow">0x0004 · <span>ELECTRODES CONNECTED</span> · LEAD II</div>
   <h1>RHYTHMIC<br /><span class="hero_title_accent">PULSES<span class="hero_title_cursor">_</span></span></h1>
-  <div class="intro_box">
+  <div class="intro_box links_underline">
     <div class="panel_label">// RECORD LOG</div>
     <p>
       Welcome to my running record of shorter thoughts, passing observations, and things encountered elsewhere on the
@@ -15,7 +15,7 @@
 </section>
 
 <section class="page_section" id="feed">
-  <div class="channel_label"><span class="channel_label_line"></span><span>CH-04.1</span><strong>LIVE&nbsp;FEED</strong>
+  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-04.1</span><strong>LIVE&nbsp;FEED</strong>
   </div>
   {{ $notes := (where .Site.RegularPages "Section" "notes").ByDate.Reverse }}
   {{ $allTags := slice }}
@@ -23,21 +23,21 @@
   {{ $uniqueTags := $allTags | uniq | sort }}
   <div class="note_feed_header">
     <span class="note_feed_count"><span>{{ len $notes }}</span> transmissions</span>
-    <span class="note_feed_live"><span class="note_feed_live_dot" aria-hidden="true"></span>live</span>
+    <span class="note_feed_live"><span class="pulse_dot" aria-hidden="true"></span>live</span>
   </div>
   {{ if $uniqueTags }}
-  <div class="note_tag_dropdown">
-    <input type="checkbox" id="notes-tag-toggle" class="note_tag_dropdown_toggle"
+  <div class="tag_dropdown tag_dropdown_popover">
+    <input type="checkbox" id="notes-tag-toggle" class="tag_dropdown_toggle"
       data-umami-event="notes-tag-dropdown-toggle" />
-    <label for="notes-tag-toggle" class="note_tag_dropdown_summary">
-      <span>FILTER BY TAG</span><span class="note_tag_dropdown_arrow">▾</span>
+    <label for="notes-tag-toggle" class="tag_dropdown_summary">
+      <span>FILTER BY TAG</span><span class="tag_dropdown_arrow">▾</span>
     </label>
-    <div class="note_tag_list" data-notes-tag-list>
+    <div class="tag_list" data-notes-tag-list>
       {{ range $uniqueTags }}
-      <button type="button" class="note_tag_chip" data-tag="{{ . }}" data-umami-event="notes-tag-filter"
+      <button type="button" class="tag_chip tag_chip_pill" data-tag="{{ . }}" data-umami-event="notes-tag-filter"
         data-umami-event-tag="{{ . }}">
-        <span class="note_tag_chip_label">{{ . }}</span>
-        <span class="note_tag_chip_count">{{ len (where $notes "Params.tags" "intersect" (slice .)) }}</span>
+        <span class="tag_chip_label">{{ . }}</span>
+        <span class="tag_chip_count">{{ len (where $notes "Params.tags" "intersect" (slice .)) }}</span>
       </button>
       {{ end }}
     </div>
@@ -59,10 +59,10 @@
             title='{{ .Date.Format "2 January 2006, 15:04" }}'>{{ .Date.Format "2 January 2006, 15:04" }}</time>
         </span>
       </div>
-      <div class="e-content note_card_body">{{ .Content }}</div>
+      <div class="e-content prose prose_note links_dotted">{{ .Content }}</div>
       {{ partial "note-kind.html" . }}
       {{ with .Params.tags }}
-      <div class="note_card_tags">{{ range . }}<span class="p-category">{{ . }}</span>{{ end }}</div>
+      <div class="tag_row">{{ range . }}<span class="p-category">{{ . }}</span>{{ end }}</div>
       {{ end }}
       <div class="note_card_footer">
         <a class="u-url u-uid action_button" href="{{ .RelPermalink }}">open [↵]</a>

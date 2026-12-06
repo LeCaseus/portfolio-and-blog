@@ -27,13 +27,13 @@ function init_search_and_filters() {
     sessionStorage.getItem(tags_storage_key) || "[]",
   );
   search_input.value = sessionStorage.getItem(search_storage_key) || "";
-  tag_list.querySelectorAll(".blog_tag_chip").forEach((chip) => {
+  tag_list.querySelectorAll(".tag_chip").forEach((chip) => {
     chip.classList.toggle("is_active", stored_tags.includes(chip.dataset.tag));
   });
 
   const persist_and_apply = () => {
     const active_tags = new Set(
-      [...tag_list.querySelectorAll(".blog_tag_chip.is_active")].map(
+      [...tag_list.querySelectorAll(".tag_chip.is_active")].map(
         (chip) => chip.dataset.tag,
       ),
     );
@@ -58,12 +58,12 @@ function init_search_and_filters() {
   };
 
   search_input.addEventListener("input", persist_and_apply);
-  init_tag_chips(tag_list, ".blog_tag_chip", persist_and_apply);
+  init_tag_chips(tag_list, ".tag_chip", persist_and_apply);
 
   clear_button.addEventListener("click", () => {
     search_input.value = "";
     tag_list
-      .querySelectorAll(".blog_tag_chip.is_active")
+      .querySelectorAll(".tag_chip.is_active")
       .forEach((chip) => chip.classList.remove("is_active"));
     persist_and_apply();
   });

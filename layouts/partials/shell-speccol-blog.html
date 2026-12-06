@@ -14,24 +14,24 @@
       // SEARCH &amp; FILTERS
     </label>
     <div class="accordion_content">
-      <input type="text" class="blog_search_input" data-blog-search placeholder='grep -i "..."' autocomplete="off" />
-      <div class="blog_tag_dropdown">
-        <input type="checkbox" id="blog-tags-toggle" class="blog_tag_dropdown_toggle" />
-        <label for="blog-tags-toggle" class="blog_tag_dropdown_summary" data-umami-event="blog-tags-toggle">
+      <input type="text" class="field field_compact" data-blog-search placeholder='grep -i "..."' autocomplete="off" />
+      <div class="tag_dropdown tag_dropdown_stack">
+        <input type="checkbox" id="blog-tags-toggle" class="tag_dropdown_toggle" />
+        <label for="blog-tags-toggle" class="tag_dropdown_summary" data-umami-event="blog-tags-toggle">
           <span>TAGS <span data-blog-tag-active-count hidden></span></span>
-          <span class="blog_tag_dropdown_arrow" aria-hidden="true">▾</span>
+          <span class="tag_dropdown_arrow" aria-hidden="true">▾</span>
         </label>
-        <div class="blog_tag_list" data-blog-tag-list>
+        <div class="tag_list" data-blog-tag-list>
           {{ range $uniqueTags }}
-          <button type="button" class="blog_tag_chip" data-tag="{{ . }}" data-umami-event="blog-tag-filter"
+          <button type="button" class="tag_chip tag_chip_row" data-tag="{{ . }}" data-umami-event="blog-tag-filter"
             data-umami-event-tag="{{ . }}">
-            <span class="blog_tag_chip_label">{{ . }}</span>
-            <span class="blog_tag_chip_count">{{ len (where $posts "Params.tags" "intersect" (slice .)) }}</span>
+            <span class="tag_chip_label">{{ . }}</span>
+            <span class="tag_chip_count">{{ len (where $posts "Params.tags" "intersect" (slice .)) }}</span>
           </button>
           {{ end }}
         </div>
       </div>
-      <button type="button" class="blog_filter_clear_button" data-blog-clear-filters data-umami-event="blog-filters-clear"
+      <button type="button" class="action_button action_button_block" data-blog-clear-filters data-umami-event="blog-filters-clear"
         hidden>
         clear filters ×
       </button>
