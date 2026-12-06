@@ -3,7 +3,7 @@
 <section class="hero_intro" id="top" data-screen-label="07 Sitemap">
   <div class="hero_eyebrow">0x0007 · <span>ELECTRODES CONNECTED</span> · LEAD II</div>
   <h1>INDEXED<br /><span class="hero_title_accent">CHARTS<span class="hero_title_cursor">_</span></span></h1>
-  <div class="intro_box">
+  <div class="intro_box links_underline">
     <div class="panel_label">// RECORD LOG</div>
     <p>
       Welcome to the rest of my website! /slashes, /sitemap, /pages, call it whatever you want. Though I'm not sure why
@@ -14,7 +14,7 @@
 </section>
 
 <section class="page_section" id="pages">
-  <div class="channel_label"><span class="channel_label_line"></span><span>CH-07.1</span><strong>PAGES</strong></div>
+  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-07.1</span><strong>PAGES</strong></div>
   <ul class="menu_list">
     {{ range site.Pages.ByParam "docid" }}
     {{ if or (not .Params.docid) (le .Params.docid $.Params.docid) }}{{ continue }}{{ end }}
@@ -33,7 +33,7 @@
 </section>
 
 <section class="page_section" id="tags">
-  <div class="channel_label"><span class="channel_label_line"></span><span>CH-07.2</span><strong>TAGS</strong></div>
+  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-07.2</span><strong>TAGS</strong></div>
   {{ $entries := where site.RegularPages "Section" "in" (slice "posts" "notes") }}
   {{ $used := slice }}
   {{ range $entries }}{{ range .Params.tags }}{{ $used = $used | append . }}{{ end }}{{ end }}
