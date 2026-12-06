@@ -25,11 +25,11 @@
   <div class="channel_label"><span class="channel_label_marker"></span><span>CH-13.1</span><strong>FEEDS</strong><span
       class="channel_label_note">// five ways to follow along</span></div>
   <div class="terminal terminal_flush" role="region" aria-label="Feeds terminal">
-    <span class="terminal_command"><span class="terminal_prompt">$</span> ls -lAh ./feeds</span>
+    <span class="terminal_command"><span class="terminal_prompt">$</span> ls -GlAh ./feeds</span>
     <span class="terminal_output">total 0</span>
     {{ range $feeds }}
     {{ $output := .page.OutputFormats.Get .format }}
-    <span class="terminal_output"><span class="ls_details">lrwxrwxrwx. 1 lecaseus lecaseus {{ len $output.RelPermalink
+    <span class="terminal_output"><span class="ls_details">lrwxrwxrwx. 1 lecaseus {{ len $output.RelPermalink
         }} {{ .page.Lastmod.Format "Jan _2 15:04" }}</span> <a class="ls_link" href="{{ $output.Permalink }}"
         data-umami-event="feed-click" data-umami-event-feed="{{ .id }}">{{ .name }}.{{ .format }}</a> <span
         class="ls_target">-&gt; {{ $output.RelPermalink }}</span></span>

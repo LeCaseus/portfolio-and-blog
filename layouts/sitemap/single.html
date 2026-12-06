@@ -38,16 +38,27 @@
   {{ $used := slice }}
   {{ range $entries }}{{ range .Params.tags }}{{ $used = $used | append . }}{{ end }}{{ end }}
   {{ $used = $used | uniq | sort }}
-  {{ $groups := hugo.Data.tag_groups.group }}
-  {{ $listed := slice }}
-  {{ range $groups }}{{ $listed = $listed | append .tags }}{{ end }}
-  {{ $groups = $groups | append (dict "name" "unlisted" "tags" (complement $listed $used)) }}
+  {{ $categories := slice }}
+  {{ range $entries }}{{ range .Params.categories }}{{ $categories = $categories | append . }}{{ end }}{{ end }}
+  {{ $categories = $categories | uniq | sort }}
+  {{ $buckets := newScratch }}
+  {{ range $used }}
+  {{ $tag := . }}
+  {{ $tagged := where $entries "Params.tags" "intersect" (slice $tag) }}
+  {{ $home := "uncategorised" }}
+  {{ $home_count := 0 }}
+  {{ range $categories }}
+  {{ $count := len (where $tagged "Params.categories" "intersect" (slice .)) }}
+  {{ if gt $count $home_count }}{{ $home = . }}{{ $home_count = $count }}{{ end }}
+  {{ end }}
+  {{ $buckets.Add $home (slice $tag) }}
+  {{ end }}
   <div class="tag_groups">
-    {{ range $groups }}
-    {{ $present := intersect .tags $used }}
+    {{ range $categories | append "uncategorised" }}
+    {{ $present := $buckets.Get . }}
     {{ if not $present }}{{ continue }}{{ end }}
     <div class="tag_group">
-      <span class="tag_group_label" data-tag="{{ index $present 0 }}">{{ .name }}</span>
+      <span class="tag_group_label" data-category="{{ . }}">{{ . }}</span>
       <div>
         {{ range $present }}
         <span class="tag_group_item" data-tag="{{ . }}">{{ . }}<span class="tag_group_count">{{ len (where $entries

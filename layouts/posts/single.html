@@ -8,9 +8,10 @@
           time.Format
           "2 January 2006" }}</time>
         <span class="dot"></span>
-        {{ range .Params.tags }}<span class="post_meta_tag p-category" data-tag="{{ . }}">{{ . }}</span>{{ end }}
-        <span class="dot"></span>
         <span>{{ .ReadingTime }} min read</span>
+      </div>
+      <div class="post_meta">
+        {{ range .Params.tags }}<span class="post_meta_tag p-category" data-tag="{{ . }}">{{ . }}</span>{{ end }}
       </div>
       <h1 class="p-name post_title">{{ .Title }}</h1>
       <p class="p-summary post_lede">{{ .Params.summary }}</p>

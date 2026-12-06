@@ -75,7 +75,7 @@
     --content_width: 402px; /* fits from 430px */
   }
 
-  body[data-shell='dashboard'] {
+  body[data-shell="dashboard"] {
     gap: 8px;
     padding: 8px 0;
   }
@@ -101,7 +101,6 @@
     white-space: nowrap;
   }
 
-  .status_bar_build_tag,
   .status_bar_right > span {
     display: none;
   }
@@ -194,7 +193,7 @@
   }
 
   .link_list_mobile_arrow .link_list_path::after {
-    content: '↗';
+    content: "↗";
     font-size: var(--text_md);
   }
 
@@ -317,11 +316,6 @@
     font-size: var(--text_xs);
   }
 
-  .post_meta_tag,
-  .post_meta_tag ~ .dot {
-    display: none;
-  }
-
   .post_title {
     font-size: 16px;
   }
@@ -361,7 +355,7 @@
 /* ---------- short screens (landscape phones) ---------- */
 
 @media (max-height: 600px) {
-  body[data-shell='dashboard'] {
+  body[data-shell="dashboard"] {
     gap: 8px;
     padding: 8px;
   }

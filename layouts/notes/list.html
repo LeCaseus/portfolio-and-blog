@@ -15,7 +15,8 @@
 </section>
 
 <section class="page_section" id="feed">
-  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-04.1</span><strong>LIVE&nbsp;FEED</strong>
+  <div class="channel_label"><span
+      class="channel_label_marker"></span><span>CH-04.1</span><strong>LIVE&nbsp;FEED</strong>
   </div>
   {{ $notes := (where .Site.RegularPages "Section" "notes").ByDate.Reverse }}
   {{ $allTags := slice }}
@@ -62,7 +63,7 @@
       <div class="e-content prose prose_note links_dotted">{{ .Content }}</div>
       {{ partial "note-kind.html" . }}
       {{ with .Params.tags }}
-      <div class="tag_row">{{ range . }}<span class="p-category">{{ . }}</span>{{ end }}</div>
+      <div class="tag_row">{{ range . }}<span class="p-category" data-tag="{{ . }}">{{ . }}</span>{{ end }}</div>
       {{ end }}
       <div class="note_card_footer">
         <a class="u-url u-uid action_button" href="{{ .RelPermalink }}">open [↵]</a>

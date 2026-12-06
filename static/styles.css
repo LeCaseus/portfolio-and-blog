@@ -1,30 +1,30 @@
 @font-face {
-  font-family: 'Fira Code';
-  src: url('/assets/fonts/FiraCode-Regular.ttf') format('opentype');
+  font-family: "Fira Code";
+  src: url("/assets/fonts/FiraCode-Regular.ttf") format("opentype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Fira Code';
-  src: url('/assets/fonts/FiraCode-Medium.ttf') format('opentype');
+  font-family: "Fira Code";
+  src: url("/assets/fonts/FiraCode-Medium.ttf") format("opentype");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Fira Code';
-  src: url('/assets/fonts/FiraCode-Bold.ttf') format('opentype');
+  font-family: "Fira Code";
+  src: url("/assets/fonts/FiraCode-Bold.ttf") format("opentype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Press Start 2P';
-  src: url('/assets/fonts/PressStart2P-Regular.ttf') format('opentype');
+  font-family: "Press Start 2P";
+  src: url("/assets/fonts/PressStart2P-Regular.ttf") format("opentype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -50,9 +50,11 @@
   --scanline: rgba(12, 13, 12, 0.05);
   --glow_text: none;
   --glow_box: none;
+  --tag_s: 80%;
+  --tag_l: 36%;
 
-  --mono: 'Fira Code', ui-monospace, 'JetBrains Mono', Menlo, monospace;
-  --pixel_display: 'Press Start 2P', var(--mono);
+  --mono: "Fira Code", ui-monospace, "JetBrains Mono", Menlo, monospace;
+  --pixel_display: "Press Start 2P", var(--mono);
 
   --text_xs: 11px;
   --text_sm: 13px;
@@ -67,7 +69,7 @@
   --content_width: 48rem;
 }
 
-[data-theme='dark'] {
+[data-theme="dark"] {
   --ink: #f0ece3;
   --paper: #0b0c0c;
   --paper_2: #131413;
@@ -84,12 +86,19 @@
   --grid: rgba(240, 236, 227, 0.06);
   --scanline: rgba(240, 236, 227, 0.06);
   --glow_text:
-    0 0 2px currentColor, 0 0 8px color-mix(in srgb, currentColor 75%, transparent),
+    0 0 2px currentColor,
+    0 0 8px color-mix(in srgb, currentColor 75%, transparent),
     0 0 18px color-mix(in srgb, currentColor 55%, transparent),
     0 0 32px color-mix(in srgb, currentColor 25%, transparent);
   --glow_box: 0 0 6px var(--signal_soft), inset 0 0 6px var(--signal_soft);
-
+  --tag_s: 85%;
+  --tag_l: 68%;
   --border: 1px dotted var(--signal);
+}
+
+[data-tag] {
+  --tag_hue: 140;
+  --tag_colour: hsl(var(--tag_hue) var(--tag_s) var(--tag_l));
 }
 
 /* ---------- base ---------- */
@@ -110,7 +119,7 @@ html {
   font-family: var(--mono);
   font-size: 16px;
   line-height: 1.55;
-  font-feature-settings: 'ss01', 'cv11';
+  font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -169,7 +178,8 @@ a {
 }
 
 .links_underline a {
-  background: linear-gradient(var(--signal), var(--signal)) 0 95% / 100% 1px no-repeat;
+  background: linear-gradient(var(--signal), var(--signal)) 0 95% / 100% 1px
+    no-repeat;
   transition: color 0.25s;
 }
 
@@ -233,7 +243,7 @@ a {
 }
 
 .command_heading::before {
-  content: '$';
+  content: "$";
   margin-right: 8px;
   color: var(--signal);
 }
@@ -442,7 +452,11 @@ a {
 
 .tag_chip.is_active {
   border-color: var(--tag_colour, var(--signal));
-  background: color-mix(in srgb, var(--tag_colour, var(--signal)) 16%, transparent);
+  background: color-mix(
+    in srgb,
+    var(--tag_colour, var(--signal)) 16%,
+    transparent
+  );
   color: var(--tag_colour, var(--signal));
 }
 
@@ -585,6 +599,7 @@ a {
 
 .tag_row {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   margin-top: 12px;
   font-size: var(--text_xs);
@@ -593,6 +608,7 @@ a {
 }
 
 .tag_row span {
+  white-space: nowrap;
   padding: 1px 7px;
   border: var(--border_soft);
   border-radius: 2px;
@@ -638,7 +654,7 @@ a {
 }
 
 .crt_overlay::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   background: radial-gradient(
@@ -649,7 +665,7 @@ a {
   );
 }
 
-[data-theme='dark'] .crt_overlay::after {
+[data-theme="dark"] .crt_overlay::after {
   background: radial-gradient(
     ellipse at center,
     transparent 55%,
@@ -697,7 +713,7 @@ a {
 
 /* ---------- page grid ---------- */
 
-body[data-shell='dashboard'] {
+body[data-shell="dashboard"] {
   height: 100dvh;
   min-height: 0;
   overflow: hidden;
@@ -707,10 +723,10 @@ body[data-shell='dashboard'] {
   grid-template-columns: 300px 1fr 300px;
   grid-template-rows: auto auto 1fr auto;
   grid-template-areas:
-    'status status status'
-    'doc    doc    doc'
-    'left   main   right'
-    'footer footer footer';
+    "status status status"
+    "doc    doc    doc"
+    "left   main   right"
+    "footer footer footer";
 }
 
 .status_bar {
@@ -764,8 +780,10 @@ body[data-shell='dashboard'] {
   background: var(--signal);
   color: var(--paper);
   font-size: var(--text_sm);
+  font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .status_bar .pulse_dot {
@@ -805,7 +823,7 @@ body[data-shell='dashboard'] {
 }
 
 .theme_switch_input::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 50%;
   left: calc(1.5em / 2 + 0.25em);
@@ -945,11 +963,25 @@ body[data-shell='dashboard'] {
 }
 
 .vital_chip_bar::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: repeating-linear-gradient(to right, var(--paper_2) 0 2px, transparent 2px 6px);
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--paper_2) 0 2px,
+    transparent 2px 6px
+  );
+}
+
+[data-theme="dark"] .vital_chip_bar {
+  overflow: visible;
+}
+
+[data-theme="dark"] .vital_chip_bar i {
+  box-shadow:
+    0 0 6px var(--chip),
+    0 0 14px color-mix(in srgb, var(--chip) 45%, transparent);
 }
 
 .barcode_block {
@@ -1190,7 +1222,7 @@ body[data-shell='dashboard'] {
 }
 
 .hero_title_accent::after {
-  content: '';
+  content: "";
   position: absolute;
   left: -4%;
   right: -4%;
@@ -1329,7 +1361,7 @@ body[data-shell='dashboard'] {
 }
 
 .channel_label_marker::before {
-  content: '+++';
+  content: "+++";
   color: var(--signal);
 }
 
@@ -1532,7 +1564,7 @@ body[data-shell='dashboard'] {
 }
 
 .log_bar_status::before {
-  content: '● ';
+  content: "● ";
 }
 
 .log_entry {
@@ -1567,12 +1599,12 @@ body[data-shell='dashboard'] {
 }
 
 .log_entry .level_badge::before {
-  content: '[ ';
+  content: "[ ";
   color: var(--mute_2);
 }
 
 .log_entry .level_badge::after {
-  content: ' ]';
+  content: " ]";
   color: var(--mute_2);
 }
 
@@ -1602,73 +1634,293 @@ body[data-shell='dashboard'] {
   text-transform: uppercase;
 }
 
-.level_badge[data-lvl='info'] {
+/* ---------- data colours ---------- */
+
+.level_badge[data-lvl="info"] {
   color: var(--signal);
 }
-.level_badge[data-lvl='warn'] {
+.level_badge[data-lvl="warn"] {
   color: var(--warn);
 }
-.level_badge[data-lvl='note'] {
+.level_badge[data-lvl="note"] {
   color: var(--mute);
 }
-.level_badge[data-lvl='article'],
-.level_badge[data-lvl='bookmark'] {
+.level_badge[data-lvl="article"],
+.level_badge[data-lvl="bookmark"] {
   color: var(--yellow);
 }
-.level_badge[data-lvl='like'] {
+.level_badge[data-lvl="like"] {
   color: var(--violet);
 }
-.level_badge[data-lvl='reply'] {
+.level_badge[data-lvl="reply"] {
   color: var(--cyan);
 }
-.level_badge[data-lvl='quote'] {
+.level_badge[data-lvl="quote"] {
   color: var(--ink);
 }
 
-[data-tag='ai'],
-[data-tag='social media'],
-[data-tag='privacy'],
-[data-tag='society'],
-[data-tag='culture'],
-[data-tag='philosophy'],
-[data-tag='loneliness'],
-[data-tag='friendship'],
-[data-tag='education'],
-[data-tag='science'] {
-  --tag_colour: var(--violet);
+[data-category="census"] {
+  --category_colour: var(--signal);
+}
+[data-category="attachments"] {
+  --category_colour: var(--violet);
+}
+[data-category="case notes"] {
+  --category_colour: var(--yellow);
+}
+[data-category="assessments"] {
+  --category_colour: var(--cyan);
+}
+[data-category="laboratory"] {
+  --category_colour: var(--warn);
 }
 
-[data-tag='homelab'],
-[data-tag='linux'],
-[data-tag='website'],
-[data-tag='programming'],
-[data-tag='indieweb'] {
-  --tag_colour: var(--cyan);
+/* emotions, warm */
+[data-tag="performativity"] {
+  --tag_hue: 0;
+}
+[data-tag="longevity"] {
+  --tag_hue: 4;
+}
+[data-tag="grief"] {
+  --tag_hue: 8;
+}
+[data-tag="anime"] {
+  --tag_hue: 12;
+}
+[data-tag="heartbreak"] {
+  --tag_hue: 16;
+}
+[data-tag="cinema"] {
+  --tag_hue: 20;
+}
+[data-tag="closure"] {
+  --tag_hue: 24;
+}
+[data-tag="music"] {
+  --tag_hue: 28;
+}
+[data-tag="letting go"] {
+  --tag_hue: 32;
+}
+[data-tag="gaming"] {
+  --tag_hue: 36;
+}
+[data-tag="loneliness"] {
+  --tag_hue: 40;
+}
+[data-tag="humor"] {
+  --tag_hue: 44;
+}
+[data-tag="withdrawal"] {
+  --tag_hue: 48;
+}
+[data-tag="food"] {
+  --tag_hue: 52;
+}
+[data-tag="burnout"] {
+  --tag_hue: 56;
+}
+[data-tag="coffee"] {
+  --tag_hue: 60;
+}
+[data-tag="worries"] {
+  --tag_hue: 64;
+}
+[data-tag="quote"] {
+  --tag_hue: 68;
+}
+[data-tag="stagnation"] {
+  --tag_hue: 72;
+}
+[data-tag="language"] {
+  --tag_hue: 76;
+}
+[data-tag="validation"] {
+  --tag_hue: 80;
+}
+[data-tag="culture"] {
+  --tag_hue: 84;
+}
+[data-tag="nostalgia"] {
+  --tag_hue: 88;
+}
+[data-tag="dating"] {
+  --tag_hue: 96;
+}
+[data-tag="carnival2026"] {
+  --tag_hue: 100;
+}
+[data-tag="family"] {
+  --tag_hue: 104;
+}
+[data-tag="dedicember"] {
+  --tag_hue: 108;
+}
+[data-tag="friendship"] {
+  --tag_hue: 112;
+}
+[data-tag="personal"] {
+  --tag_hue: 116;
+}
+[data-tag="empathy"] {
+  --tag_hue: 120;
 }
 
-[data-tag='personal'],
-[data-tag='love & loss'],
-[data-tag='work'] {
-  --tag_colour: var(--warn);
+/* web and tech, green to blue */
+[data-tag="blogging"] {
+  --tag_hue: 126;
+}
+[data-tag="guestbook"] {
+  --tag_hue: 134;
+}
+[data-tag="hwc"] {
+  --tag_hue: 142;
+}
+[data-tag="rss"] {
+  --tag_hue: 150;
+}
+[data-tag="webmentions"] {
+  --tag_hue: 158;
+}
+[data-tag="ssg"] {
+  --tag_hue: 166;
+}
+[data-tag="relaxation"] {
+  --tag_hue: 170;
+}
+[data-tag="indieweb"] {
+  --tag_hue: 174;
+}
+[data-tag="sleep"] {
+  --tag_hue: 178;
+}
+[data-tag="small web"] {
+  --tag_hue: 182;
+}
+[data-tag="self-hosting"] {
+  --tag_hue: 190;
+}
+[data-tag="mundanity"] {
+  --tag_hue: 194;
+}
+[data-tag="homelab"] {
+  --tag_hue: 198;
+}
+[data-tag="ph"] {
+  --tag_hue: 202;
+}
+[data-tag="linux"] {
+  --tag_hue: 206;
+}
+[data-tag="networking"] {
+  --tag_hue: 214;
+}
+[data-tag="work"] {
+  --tag_hue: 218;
+}
+[data-tag="hardware"] {
+  --tag_hue: 222;
+}
+[data-tag="programming"] {
+  --tag_hue: 230;
+}
+[data-tag="webdev"] {
+  --tag_hue: 238;
+}
+[data-tag="troubleshooting"] {
+  --tag_hue: 246;
+}
+[data-tag="escapism"] {
+  --tag_hue: 250;
+}
+[data-tag="analytics"] {
+  --tag_hue: 254;
+}
+[data-tag="dream"] {
+  --tag_hue: 258;
+}
+[data-tag="design"] {
+  --tag_hue: 262;
 }
 
-[data-tag='opinion'],
-[data-tag='rant'],
-[data-tag='humor'] {
-  --tag_colour: var(--yellow);
+/* internet and ideas, violet to pink */
+[data-tag="privacy"] {
+  --tag_hue: 270;
+}
+[data-tag="philosophy"] {
+  --tag_hue: 274;
+}
+[data-tag="ownership"] {
+  --tag_hue: 278;
+}
+[data-tag="free will"] {
+  --tag_hue: 282;
+}
+[data-tag="ai"] {
+  --tag_hue: 286;
+}
+[data-tag="identity"] {
+  --tag_hue: 290;
+}
+[data-tag="slop"] {
+  --tag_hue: 294;
+}
+[data-tag="critical thinking"] {
+  --tag_hue: 298;
+}
+[data-tag="ads"] {
+  --tag_hue: 302;
+}
+[data-tag="accountability"] {
+  --tag_hue: 306;
+}
+[data-tag="socials"] {
+  --tag_hue: 310;
+}
+[data-tag="education"] {
+  --tag_hue: 314;
+}
+[data-tag="doomscrolling"] {
+  --tag_hue: 318;
+}
+[data-tag="learning"] {
+  --tag_hue: 322;
+}
+[data-tag="capitalism"] {
+  --tag_hue: 326;
+}
+[data-tag="science"] {
+  --tag_hue: 330;
+}
+[data-tag="politics"] {
+  --tag_hue: 334;
+}
+[data-tag="mindset"] {
+  --tag_hue: 338;
+}
+[data-tag="control"] {
+  --tag_hue: 342;
+}
+[data-tag="mental health"] {
+  --tag_hue: 346;
+}
+[data-tag="hypocrisy"] {
+  --tag_hue: 350;
+}
+[data-tag="resilience"] {
+  --tag_hue: 354;
 }
 
-[data-tag='film & tv'],
-[data-tag='anime'],
-[data-tag='book'],
-[data-tag='review'],
-[data-tag='gaming'],
-[data-tag='music'] {
-  --tag_colour: var(--red);
-}
-
-[data-tag='admin'] {
-  --tag_colour: var(--mute);
+[data-theme="light"] .tag_row span,
+[data-theme="light"] .post_meta_tag,
+[data-theme="light"] .tag_group_item,
+[data-theme="light"] .tag_chip.is_active,
+[data-theme="light"] .post_lede,
+[data-theme="light"] .ecg_bpm,
+[data-theme="light"] .ecg_rhythm,
+[data-theme="light"] .hero_eyebrow time {
+  font-weight: 500;
 }
 
 /* ---------- webrings ---------- */
@@ -1859,7 +2111,7 @@ body[data-shell='dashboard'] {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--tag_colour, var(--signal));
+  color: var(--category_colour, var(--mute));
 }
 
 .tag_group_item {
@@ -2348,7 +2600,7 @@ body[data-shell='dashboard'] {
 }
 
 .blog_year_label::after {
-  content: '▾';
+  content: "▾";
   color: var(--signal);
   transition: transform 0.2s ease;
 }
@@ -2431,6 +2683,7 @@ body[data-shell='dashboard'] {
 
 .post_meta {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 18px;
   font-size: var(--text_sm);
@@ -2440,6 +2693,7 @@ body[data-shell='dashboard'] {
 }
 
 .post_meta_tag {
+  white-space: nowrap;
   color: var(--tag_colour, var(--signal));
 }
 
@@ -2499,7 +2753,7 @@ body[data-shell='dashboard'] {
 }
 
 .prose_post h2::before {
-  content: '§ ';
+  content: "§ ";
   color: var(--signal);
 }
 
@@ -2538,7 +2792,7 @@ body[data-shell='dashboard'] {
 }
 
 .prose_post hr::after {
-  content: '❦';
+  content: "❦";
   display: block;
   width: 28px;
   margin: -10px auto 0;
@@ -2874,13 +3128,13 @@ body:has(#mobile-nav-check:checked) .mobile_nav_toggle {
 }
 
 @media (max-width: 92.75em) {
-  body[data-shell='dashboard'] {
+  body[data-shell="dashboard"] {
     grid-template-columns: 300px 1fr;
     grid-template-areas:
-      'status status'
-      'doc    doc'
-      'left   main'
-      'footer footer';
+      "status status"
+      "doc    doc"
+      "left   main"
+      "footer footer";
   }
 
   .mobile_nav_toggle {
@@ -2910,13 +3164,16 @@ body:has(#mobile-nav-check:checked) .mobile_nav_toggle {
 }
 
 @media (max-width: 73em) {
-  body[data-shell='dashboard'] {
+  body[data-shell="dashboard"] {
     grid-template-columns: 1fr;
     grid-template-areas:
-      'status'
-      'doc'
-      'main'
-      'footer';
+      "status"
+      "main"
+      "footer";
+  }
+
+  .doc_strip {
+    display: none;
   }
 
   .app_main > .blog_nav_trigger {
@@ -2994,7 +3251,7 @@ body:has(#mobile-nav-check:checked) .mobile_nav_toggle {
   }
 }
 
-:root[data-minimal] body[data-shell='dashboard'] {
+:root[data-minimal] body[data-shell="dashboard"] {
   display: block;
   height: auto;
   overflow: hidden auto;
