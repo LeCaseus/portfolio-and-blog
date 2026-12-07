@@ -82,7 +82,7 @@ export function init_specimen_viewers(
 }
 
 export function init_hero_ecg() {
-  const ecg_wrap = document.querySelector(".ecg");
+  const ecg_wrap = document.querySelector(".footer_bar .ecg");
   const ecg_svg = ecg_wrap.querySelector("svg");
   const bpm_el = document.querySelector("[data-bpm]");
 

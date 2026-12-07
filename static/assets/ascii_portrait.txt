@@ -1,0 +1,41 @@
+OOOOOOOOOO00000000000000Okkxxc;::.';c;:'';lc:,;';cooclool:loc:clc;,,;:,.;:;llcc:;,
+OOOOO00000000000000000000kkkxoc'l..;::;,,ldo:c;,,:ccc;::;';c:;cool;,;c:;;c,;;lc;;;
+OOO0000000000000000000000Okkkx:,c,.:cc:;::loc;;';c:c:;;;,.,:;:ccdd:,,;;,,,,:ooo:::
+00000000000000000000000000kkkkl:';.;clolcclcc::;c,ll;;;;,';;::cldol:;;,::::cldd::;
+00000000000000000000000000kkkkx:;,.,;:::,;,;,;,,;;;ll;;:,'';:l:cdclll,;;:llclcc;o:
+000000000000000000000000KKOkkkkc:''......'.'',''..',cc;:,.'::c;lccoc;,,,cloddllcll
+00000000000000000000000KKK0kkxo;...'.'..............';,;:':c::llcdcc,,',:clcl:::,;
+00000000000000000000KKKKK00xl:'.....''.'.'',',..........'',:lll:c::c;,',:l:;::c;,,
+000000000000000000000KKK0Ol,'..';;:clloodxkOOOkxddoc,......';:cc,;;:',',:lllcll;;;
+00000000000000000000KKKKx'...,ldddxxkkkkOO0XXK0000OOOk:......,;;;;c:,,,';:c:ccl:x;
+000000000000000000000KKO''..;ooddddxxxkkkOO0K0000000000d,.....';;:cc::;;;:l:;l;;lc
+00000000000000000000KK0:....cloooooooddddxxxkkkkOOKKKK0Ox'.. .'::::;;c::;oc::;;,;,
+0000000000000000000000d.....;llooooooodddddddxxkxO00KK0OOc'.. .,::::cc:::clo:;c,,;
+000000000000000000000O......,ccllooddddxdddddxkOOO00000Okc'..  .:c::;,;:lo::;:;,,:
+000000000000000000000o......,:looooooddddxoodxxkOO00KK0kx:...  .oc::,::::::;;;;;;:
+000000000000000000000x,....,:c:,,,',',,;:ccccccllloodkxkx:... .;c:;;lc;:::;,:lllco
+00000000000000000000K0,...,cc,'.........',,,'........,;:od... ,ll;:;,;;::;,;ooll:,
+000000000000000000KKKOc...:l:;,'........',:c;''.....;::cox:..':olo::;;,,;,'cc,::''
+000000000000000000000,,;..ll:,'.''......,lk0Oc'.....,',:okd.dclllcc,'',,,'';;,,':;
+00000000000000000000O';;.,lc:;;,''....',ldk00kc,...';clx0Ok'o::c;l,.'',,,,;:;,,,o;
+0000000000000000KKKKK:;'.;cc::;;,,'',,;cldk00Okxl:;;cok0K0k,:lc;:::''',;;:lc,,,,ll
+0000000000000000KKKKKO,'.,c:::;;,;;,,,;cdxkO0Okdoooddxkkxkx,:dl;:,,,;;;,:clc::;:;,
+000000000000000KKKKKKKd,;'c:;;;;;;;;;,cc:cloxkOxlodxxxxdddoddx:occ;,cl;:;,:,cc;;':
+000000000000000KKKKKKKK:;,::;;;;;;:cc:,'.''''.;doloddxxdddoO0dccox;;;;:;;,,:lo,,;;
+0000000000000000KKKKKKKkc;:c:::;;:clo:,'''',:cokOkxdxxxxdooOxc:;cl:c;,c:,;:ldoc;;;
+0000000000000000KKKKKKKKKKOc::::;;:cl,'''';,cclxxkkxxxdddo:c:c;:lll:;coc;:cccc;:;;
+000000000000000000KKKKKKKKKd::::;;,''''''.',';clclloddddo:,;:c,;l:c:,cclllccc:,loc
+000000000000000000KKKKKKKKKKl:;;;;,''.....',::;,,;:looooc,;:,;,::c,,;;ccllool::::c
+00000000000000000000KKKKKKKK0c:;;;,,,,'''',;cllllc:clooc::oc,:c:;;;;,;cc:;;;;;;,,,
+00000000000000000000KKKKKKKKKx:;;;;,,,,''...',;cclllooc,;c;:cl:,',;;,::lc;,;:;;,,,
+0000000000000000000000KKKKKKKk;;;;;,,,,''..',;:cllooool,,,,,:c;.':,,,;c:cl::::;,:;
+00000000000000000000000000Kxc,;,,,,,;,'''...,::cllllodddlc:cxo:;::;::;,;c:;:;c;,ol
+00000000000000000000000Odc'.';;,,'''''''.....',::::ldxxx000kok00K0kkdl:;:c,;:,,,::
+0000000000000000kdc;'......';;;;,''...........''',:ldxxkkOO0KxkO000OK00kxl;;,;;,,;
+O000000000000Od:...........,;;;;,''''.......''''',;:ldxkkkO0K0xk0000000000KOkdo;;:
+OOO0O0000OOkxl:......    ..,;;;,,''''''...''''''',;:cloxkkOKK0lkk0KO0OOO000000KKOx
+OOOOOOOOOkkxdl'...        .,;;,,''''''''''''''''';:clloodxOKKc.dO0K0OOOOO00O0000KK
+OOOOOkkOkkkxx:..           .,,,,,'''''''''''''''';clooddxk0Kk..lkOKOOkkO00OOOOOO00
+OOkOkkkkkkkxd..            .',,,,,'''''''''''''',:looddxO0KO'..cxO00kxxOO0OOOOOOO0
+kkkkkkkkkxxdo..             .,,;;,,,,,,;,,'''''',:lodddk0KO'...lkO0kkxxkO0OOkkkkkO
+xxxkkkxxkxxxc..              .;;:::;::lool:;;,,,,;:llodkOx.....lxO00xxxkk0Okkkkxxk

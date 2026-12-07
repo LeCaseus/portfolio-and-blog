@@ -27,6 +27,13 @@
     width: 100%;
   }
 
+  .ascii_portrait {
+    margin: 0 auto;
+    width: fit-content;
+    max-width: 100%;
+    font-size: clamp(3.5px, calc(100vw / 49.2), 5px);
+  }
+
   .post_grid {
     grid-template-columns: calc(var(--content_width) - 88px) 64px;
   }
@@ -44,6 +51,10 @@
 
   .project_stats {
     min-width: 0;
+  }
+
+  .vital_chip_row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .module_grid {
@@ -142,7 +153,7 @@
   }
 
   .model_viewer {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1 / 1;
   }
 
   .intro_box {
