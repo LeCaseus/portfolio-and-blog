@@ -6,12 +6,14 @@
     <div class="hero_text_column">
       <h1>CHEZTER'S<br /><span class="hero_title_accent">RECORDS<span class="hero_title_cursor">_</span></span></h1>
       <p class="hero_typewriter"
-        data-typewriter='["After realising that my attention span had gone kaput over the endless doomscrolling...","I decided to simply quit Social Media altogether, and create this sanctuary.","Welcome to this little website, running on a little machine, somewhere in my home."]'>
+        data-typewriter='["I think I have this thing where I need everybody to think I&apos;m the greatest,","the quote-unquote Fantastic Mr. Fox. And if people aren&apos;t knocked out--","--and dazzled and slightly intimidated by me, I don&apos;t feel good about myself."]'>
         <span class="typewriter_cursor"></span>
       </p>
     </div>
-    <pre class="ascii_portrait" role="img" aria-label="ASCII portrait of Chezter Vargas">{{ os.ReadFile
-      "static/assets/ascii_portrait.txt" }}</pre>
+    <pre class="ascii_portrait ascii_portrait_dark" role="img" aria-label="ASCII portrait of Chezter Vargas">{{
+      os.ReadFile "static/assets/ascii_portrait.txt" }}</pre>
+    <pre class="ascii_portrait ascii_portrait_light" role="img" aria-label="ASCII portrait of Chezter Vargas">{{
+      os.ReadFile "static/assets/ascii_portrait_inverted.txt" }}</pre>
   </div>
   <div class="intro_box links_underline h-card">
     <div class="panel_label">// RECORD LOG</div>
@@ -19,13 +21,20 @@
     <a href="https://cheztervargas.com/" class="p-name u-url" hidden>Chezter Vargas</a>
     <span class="intro_box_lead">Yep, that's me. You're probably wondering how I got <em>into this
         situation</em>...</span>
-    <p class="p-note"> // After one too many SaaS subscriptions and a growing disdain for social media algorithms, I
-      decided to put my web development and Linux skills to better use. So, naturally, I started hosting things myself.
+    <p class="p-note"> // I am Chezter, though Chez is fine by me. I’ve always held a profound affection for my
+      name--distinct enough to linger, yet simple enough to avoid becoming a curiosity unto r/tragedeigh. In French, it
+      translates to "<em>at the house of</em>." And so, I welcome thee unto this space, for thoust now entered <em>chez
+        moi</em>.
     </p>
-    <p> // This website, along with the homelab behind it, is entirely self-hosted. So if things happen to go offline,
-      my laptop has probably gone into a coma.</p>
-    <p> // I'm documenting the journey as I go. Feel free to poke around, or check out what's new over at the <a
-        href="/blog"><strong>./blog</strong></a>.</p>
+    <p> // There is a vastness here that leaves even me unsure of where to begin. You are welcome to learn more <a
+        href="https://cheztervargas.com/about/">about me</a>, wander through my <a
+        href="https://cheztervargas.com/blog/">Somaside Effects</a>, or leave a word in the <a
+        href="https://cheztervargas.com/guestbook/">guestbook</a> if your stay is brief.</p>
+    <p> // Should our paths cross on the wider internet, thou will recognise me as <strong>lecaseus</strong> or
+      <strong>Cheζhire</strong>--spoken as cheshire, but woven with a lowercase zeta--and so I must bid thee farewell
+      for
+      now. Enjoy thine stay, and explore to thy heart's content.
+    </p>
     <link href="https://github.com/LeCaseus" rel="me">
     <link href="https://www.linkedin.com/in/cheztervargas/" rel="me">
   </div>
@@ -34,7 +43,7 @@
 <section class="module_grid" id="subject-file" data-screen-label="1.1 Subject file">
   <div class="channel_label"><span
       class="channel_label_marker"></span><span>CH-01.1</span><strong>SUBJECT&nbsp;FILE</strong><span
-      class="channel_label_note">// who, where, how it runs</span></div>
+      class="channel_label_note">// a glimpse of who</span></div>
   <div class="module_two_thirds">
     <div class="terminal terminal_flush" role="region" aria-label="Subject summary">
       <span class="terminal_command"><span class="terminal_prompt">$</span> cat ./summary.txt</span>
@@ -69,14 +78,17 @@
   <div class="module_half">
     <div class="model_viewer model_viewer_short" data-specimen-viewer>
       <canvas></canvas>
-      <span class="model_viewer_badge">SPECIMEN.001</span>
+      <span class="model_viewer_badge">SPECIMEN.CHEZ.SKULL</span>
     </div>
   </div>
   <div class="module_half module_stack">
     {{ range first 1 ((where site.RegularPages "Section" "notes").ByDate.Reverse) }}
     <article class="note_card">
       <div class="note_card_header">
-        {{ partial "note-author.html" . }}
+        <span class="note_card_byline">
+          <img class="note_card_avatar" src="/assets/face.jpg" alt="" />
+          <a class="note_card_author" href="https://cheztervargas.com/">@chezter</a>
+        </span>
         <span class="note_card_meta">
           {{ $lvl := cond (not .Params.source_url) .Params.lvl (partial "note-kind-key.html" .) }}
           <span class="level_badge" data-lvl="{{ $lvl }}">{{ $lvl }}</span>
@@ -105,11 +117,8 @@
 </section>
 
 <section id="log" data-screen-label="1.3 Kernel log">
-  <div class="section_head">
-    <div class="channel_label"><span class="channel_label_marker"></span><span>CH-01.3</span><strong>LATEST
-        ENTRIES</strong></div>
-    <div class="section_head_note">// recent blogs and notes</div>
-  </div>
+  <div class="channel_label"><span class="channel_label_marker"></span><span>CH-01.3</span><strong>LATEST
+      ENTRIES</strong><span class="channel_label_note">// recent blogs and notes</span></div>
   <div class="log_box">
     <div class="log_entries">
       {{ range first 12 ((where .Site.RegularPages "Section" "in" (slice "posts" "notes")).ByDate.Reverse) }}
@@ -135,8 +144,7 @@
 
 <section id="buttons" data-screen-label="1.4 Buttons">
   <div class="channel_label"><span class="channel_label_marker"></span><span>CH-01.4</span><strong>88x31
-      BUTTONS</strong>
-  </div>
+      BUTTONS</strong><span class="channel_label_note">// the wall of buttons</span></div>
   <ul class="button_wall">
     <li><a href="https://cheztervargas.com/"><img src="/assets/site_button/site_button.gif" alt="My own site button"
           width="88" height="31"></a></li>

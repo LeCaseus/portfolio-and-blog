@@ -1,3 +1,4 @@
 content/posts/
 content/notes/
 content/photos/
+layouts/**/*.json

@@ -1317,6 +1317,15 @@ body[data-shell="dashboard"] {
   box-sizing: border-box;
 }
 
+.ascii_portrait_light,
+[data-theme="light"] .ascii_portrait_dark {
+  display: none;
+}
+
+[data-theme="light"] .ascii_portrait_light {
+  display: block;
+}
+
 .model_viewer_badge {
   position: absolute;
   top: 10px;
@@ -1406,13 +1415,6 @@ body[data-shell="dashboard"] {
   justify-content: space-between;
   align-items: baseline;
   margin: 24px 0 18px;
-}
-
-.section_head_note {
-  font-size: var(--text_sm);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--mute);
 }
 
 .prose_page {
@@ -2456,7 +2458,7 @@ body[data-shell="dashboard"] {
 
 .note_card_header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 10px;

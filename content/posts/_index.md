@@ -5,5 +5,5 @@ description = "Here lies a collection of observations from an otherwise ordinary
 docid = "CV-2026-0x0003"
 statusline = "CH-03 · BLOG"
 classification = "READINGS"
-outputs = ["html", "rss", "atom"]
+outputs = ["html", "rss", "atom", "searchindex"]
 +++

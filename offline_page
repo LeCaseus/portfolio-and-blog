@@ -40,14 +40,18 @@ const OFFLINE_HTML = `
   <link rel="icon" href="/assets/favicons/16x16.ico" type="image/x-icon" />
   <script>
     (function () {
-      var stored = localStorage.getItem('cv.theme');
-      var theme = stored || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-theme', theme);
+      var dark_query = matchMedia('(prefers-color-scheme: dark)');
+      var apply_theme = function () {
+        document.documentElement.dataset.theme = dark_query.matches ? 'dark' : 'light';
+      };
+      apply_theme();
+      dark_query.addEventListener('change', apply_theme);
     })();
   </script>
   <style>
     @import url("https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Press+Start+2P&display=swap");
 
+    /* --signal is amber here on purpose, so every accent reads as "down" */
     :root {
       --ink: #0c0d0c;
       --paper: #f3eee4;
@@ -55,9 +59,11 @@ const OFFLINE_HTML = `
       --rule: rgba(12, 13, 12, 0.14);
       --mute: rgba(12, 13, 12, 0.55);
       --mute_2: rgba(12, 13, 12, 0.38);
-      --signal: #00873f;
-      --warn: rgb(198, 109, 0);
-      --warn_soft: rgba(198, 109, 0, 0.16);
+      --signal: rgb(198, 109, 0);
+      --signal_soft: rgba(198, 109, 0, 0.16);
+      --cyan: rgb(0, 122, 153);
+      --violet: rgb(124, 77, 196);
+      --yellow: rgb(201, 156, 0);
       --grid: rgba(12, 13, 12, 0.05);
       --scanline: rgba(12, 13, 12, 0.05);
       --glow_text: none;
@@ -70,9 +76,10 @@ const OFFLINE_HTML = `
       --text_sm: 13px;
       --text_md: 15px;
 
-      --border: 2px solid var(--warn);
+      --border: 1px solid var(--signal);
       --border_soft: 2px solid var(--rule);
-      --content_width: 48em;
+      --border_dotted: 2px dotted var(--rule);
+      --content_width: 48rem;
     }
 
     [data-theme="dark"] {
@@ -82,9 +89,11 @@ const OFFLINE_HTML = `
       --rule: rgba(240, 236, 227, 0.16);
       --mute: rgba(240, 236, 227, 0.6);
       --mute_2: rgba(240, 236, 227, 0.4);
-      --signal: #00e875;
-      --warn: rgb(255, 179, 48);
-      --warn_soft: rgba(255, 179, 48, 0.2);
+      --signal: rgb(255, 179, 48);
+      --signal_soft: rgba(255, 179, 48, 0.3);
+      --cyan: rgb(86, 204, 242);
+      --violet: rgb(177, 140, 255);
+      --yellow: rgb(255, 224, 51);
       --grid: rgba(240, 236, 227, 0.06);
       --scanline: rgba(240, 236, 227, 0.06);
       --glow_text:
@@ -92,7 +101,8 @@ const OFFLINE_HTML = `
         0 0 8px color-mix(in srgb, currentColor 75%, transparent),
         0 0 18px color-mix(in srgb, currentColor 55%, transparent),
         0 0 32px color-mix(in srgb, currentColor 25%, transparent);
-      --glow_box: 0 0 6px var(--warn_soft), inset 0 0 6px var(--warn_soft);
+      --glow_box: 0 0 6px var(--signal_soft), inset 0 0 6px var(--signal_soft);
+      --border: 1px dotted var(--signal);
     }
 
     * {
@@ -131,7 +141,7 @@ const OFFLINE_HTML = `
     }
 
     :focus-visible {
-      outline: 2px solid var(--warn);
+      outline: 2px solid var(--signal);
       outline-offset: 3px;
       border-radius: 2px;
     }
@@ -142,7 +152,6 @@ const OFFLINE_HTML = `
       }
     }
 
-    /* static copy of the live overlay, no flicker or jitter */
     .crt_overlay {
       position: fixed;
       inset: 0;
@@ -216,7 +225,7 @@ const OFFLINE_HTML = `
       margin-bottom: 8px;
       font-size: var(--text_xs);
       letter-spacing: 0.14em;
-      color: var(--warn);
+      color: var(--signal);
     }
 
     .status_bar {
@@ -226,11 +235,13 @@ const OFFLINE_HTML = `
       gap: 24px;
       padding: 8px 16px;
       border: var(--border);
-      background: var(--warn);
+      background: var(--signal);
       color: var(--paper);
       font-size: var(--text_sm);
+      font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .status_bar_dot {
@@ -248,53 +259,9 @@ const OFFLINE_HTML = `
       opacity: 0.8;
     }
 
-    .status_bar_right {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .theme_switch {
-      --false: var(--warn);
-      --true: var(--signal);
-      display: inline-flex;
-    }
-
-    .theme_switch_input {
-      appearance: none;
-      position: relative;
-      width: 2.8rem;
-      height: 1.6rem;
-      margin: 0;
-      border: var(--border_soft);
-      border-radius: 0.2em;
-      background-color: var(--paper);
-      cursor: pointer;
-    }
-
-    .theme_switch_input::before {
-      content: "";
-      position: absolute;
-      top: 50%;
-      left: calc(1.5em / 2 + 0.25em);
-      width: 1.5em;
-      height: 1.5em;
-      transform: translate(-50%, -50%);
-      border-radius: 0.2em;
-      background-color: var(--false);
-      transition:
-        left 0.3s ease,
-        background-color 0.3s ease;
-    }
-
-    .theme_switch_input:checked::before {
-      left: calc(100% - (1.5em / 2 + 0.25em));
-      background-color: var(--true);
-    }
-
     .doc_strip {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       border: var(--border);
     }
 
@@ -322,12 +289,12 @@ const OFFLINE_HTML = `
     }
 
     .doc_strip_field_value_highlight {
-      color: var(--warn);
+      color: var(--signal);
     }
 
     .side_panel {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-rows: auto 1fr;
       gap: 16px;
       min-height: 0;
       padding: 16px;
@@ -337,18 +304,31 @@ const OFFLINE_HTML = `
 
     .vitals_grid {
       display: grid;
-      grid-template-columns: 1fr;
       gap: 12px;
     }
 
     .vital_chip {
+      --chip: var(--signal);
       padding: 16px;
       border: var(--border_soft);
       background: var(--paper_2);
     }
 
+    .vital_chip_cyan {
+      --chip: var(--cyan);
+    }
+
+    .vital_chip_violet {
+      --chip: var(--violet);
+    }
+
+    .vital_chip_yellow {
+      --chip: var(--yellow);
+    }
+
     .vital_chip_label {
-      display: flex;
+      display: grid;
+      grid-template-columns: 4px 1fr;
       align-items: center;
       gap: 5px;
       margin-bottom: 6px;
@@ -358,12 +338,11 @@ const OFFLINE_HTML = `
     }
 
     .vital_chip_label i {
-      flex-shrink: 0;
       width: 4px;
       height: 4px;
       border-radius: 50%;
-      background: var(--warn);
-      box-shadow: 0 0 5px var(--warn);
+      background: var(--chip);
+      box-shadow: 0 0 5px var(--chip);
     }
 
     .vital_chip_value {
@@ -380,13 +359,29 @@ const OFFLINE_HTML = `
       overflow: hidden;
     }
 
+    .vital_chip_bar i {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: var(--fill, 0%);
+      background: var(--chip);
+    }
+
+    .vital_chip_bar::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(to right,
+          var(--paper_2) 0 2px,
+          transparent 2px 6px);
+    }
+
     .barcode_block {
-      margin-top: auto;
+      align-self: end;
     }
 
     .barcode {
       height: 22px;
-      opacity: 0.4;
+      opacity: 0.75;
       background: repeating-linear-gradient(90deg,
           var(--ink) 0 2px,
           transparent 2px 3px,
@@ -404,8 +399,9 @@ const OFFLINE_HTML = `
     }
 
     .nav_panel {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      align-content: start;
       gap: 8px;
       min-height: 0;
       padding: 24px 16px;
@@ -413,8 +409,14 @@ const OFFLINE_HTML = `
       overflow-y: auto;
     }
 
+    .nav_channels {
+      display: grid;
+      gap: 8px;
+    }
+
     .nav_link {
-      display: flex;
+      display: grid;
+      grid-template-columns: max-content 1fr;
       align-items: baseline;
       gap: 8px;
       padding: 8px 16px;
@@ -423,8 +425,13 @@ const OFFLINE_HTML = `
       cursor: default;
     }
 
+    .nav_link.is_active {
+      border-color: var(--signal);
+      background: var(--signal_soft);
+      opacity: 1;
+    }
+
     .nav_link_index {
-      flex-shrink: 0;
       font-size: var(--text_xs);
       letter-spacing: 0.04em;
       color: var(--mute_2);
@@ -436,17 +443,15 @@ const OFFLINE_HTML = `
       letter-spacing: 0.1em;
     }
 
-    .nav_channels {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .nav_link.is_active .nav_link_index,
+    .nav_link.is_active .nav_link_label {
+      color: var(--signal);
     }
 
     .webring_list {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      align-self: end;
       gap: 4px;
-      margin-top: auto;
       padding-top: 16px;
       border-top: var(--border_soft);
     }
@@ -473,8 +478,8 @@ const OFFLINE_HTML = `
 
     .webring_step:hover,
     .webring_name:hover {
-      background: var(--warn_soft);
-      color: var(--warn);
+      background: var(--signal_soft);
+      color: var(--signal);
     }
 
     .footer_bar {
@@ -484,15 +489,16 @@ const OFFLINE_HTML = `
     }
 
     .footer_bar_side {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      --readout: var(--cyan);
+      display: grid;
+      align-content: center;
       gap: 3px;
       padding: 8px 16px;
       border-right: var(--border);
     }
 
     .footer_bar_side_right {
+      --readout: var(--violet);
       border-right: 0;
       border-left: var(--border);
     }
@@ -506,10 +512,10 @@ const OFFLINE_HTML = `
     .footer_bar_value {
       font-size: var(--text_md);
       font-weight: 600;
-      color: var(--warn);
+      color: var(--readout);
       text-shadow:
-        0 0 3px var(--warn),
-        0 0 10px color-mix(in srgb, var(--warn) 18%, transparent);
+        0 0 3px var(--readout),
+        0 0 10px color-mix(in srgb, var(--readout) 18%, transparent);
     }
 
     .ecg {
@@ -530,8 +536,14 @@ const OFFLINE_HTML = `
 
     .ecg svg path {
       fill: none;
-      stroke: var(--warn);
+      stroke: var(--signal);
       stroke-width: 1.6;
+    }
+
+    .ecg_framed {
+      height: auto;
+      min-height: 84px;
+      border: var(--border);
     }
 
     .ecg_readout {
@@ -546,7 +558,7 @@ const OFFLINE_HTML = `
 
     .ecg_readout strong {
       font-weight: 500;
-      color: var(--warn);
+      color: var(--signal);
     }
 
     .app_main {
@@ -575,7 +587,7 @@ const OFFLINE_HTML = `
     }
 
     .hero_eyebrow span {
-      color: var(--warn);
+      color: var(--signal);
     }
 
     .hero_intro h1 {
@@ -590,7 +602,7 @@ const OFFLINE_HTML = `
     .hero_title_accent {
       position: relative;
       display: inline-block;
-      color: var(--warn);
+      color: var(--signal);
     }
 
     .hero_title_accent::after {
@@ -602,12 +614,57 @@ const OFFLINE_HTML = `
       height: 12%;
       z-index: -1;
       border-radius: 2px;
-      background: var(--warn_soft);
+      background: var(--signal_soft);
     }
 
     .hero_title_cursor {
       display: inline-block;
       animation: blink 1.05s steps(24) infinite;
+    }
+
+    .hero_split {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+
+    .hero_typewriter {
+      width: 480px;
+      max-width: 100%;
+      height: 4.6em;
+      margin: 0;
+      padding-left: 12px;
+      border-left: 3px solid var(--signal);
+      overflow: hidden;
+      font-size: var(--text_md);
+      line-height: 1.65;
+    }
+
+    .typewriter_cursor,
+    .terminal_cursor {
+      display: inline-block;
+      width: 0.55ch;
+      height: 1em;
+      margin-left: 2px;
+      vertical-align: -2px;
+      background: var(--signal);
+      animation: blink 1.05s steps(24) infinite;
+    }
+
+    .placeholder_label {
+      font-size: var(--text_sm);
+      letter-spacing: 0.14em;
+      text-align: center;
+      text-transform: uppercase;
+      color: var(--mute_2);
+    }
+
+    .ascii_portrait {
+      display: grid;
+      place-items: center;
+      min-height: 220px;
+      margin: 0;
+      border: var(--border);
     }
 
     .intro_box {
@@ -620,11 +677,20 @@ const OFFLINE_HTML = `
     }
 
     .intro_box:hover {
-      background: var(--warn_soft);
+      background: var(--signal_soft);
     }
 
     .intro_box p {
       margin: 0 0 0.85em;
+    }
+
+    .intro_box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .intro_box em {
+      font-style: italic;
+      color: var(--signal);
     }
 
     .intro_box code {
@@ -633,7 +699,17 @@ const OFFLINE_HTML = `
       border-radius: 3px;
       background: var(--paper);
       font-size: 0.92em;
-      color: var(--warn);
+      color: var(--signal);
+    }
+
+    .intro_box a {
+      padding-bottom: 0.06em;
+      background: linear-gradient(var(--signal), var(--signal)) 0 95% / 100% 1px no-repeat;
+      transition: color 0.25s;
+    }
+
+    .intro_box a:hover {
+      color: var(--signal);
     }
 
     .intro_box_lead {
@@ -647,7 +723,8 @@ const OFFLINE_HTML = `
     }
 
     .retry_row {
-      display: flex;
+      display: grid;
+      grid-template-columns: max-content 1fr;
       align-items: center;
       gap: 16px;
       margin-top: 1.2em;
@@ -671,7 +748,7 @@ const OFFLINE_HTML = `
     }
 
     .retry_button:hover {
-      background: var(--warn);
+      background: var(--signal);
       color: var(--paper);
     }
 
@@ -680,16 +757,360 @@ const OFFLINE_HTML = `
       color: var(--mute);
     }
 
+    .channel_label {
+      display: grid;
+      grid-template-columns: auto max-content max-content 1fr;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      font-size: var(--text_sm);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mute_2);
+    }
+
+    .channel_label strong {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .channel_label_marker::before {
+      content: "+++";
+      color: var(--signal);
+    }
+
+    .channel_label_note {
+      text-align: right;
+      font-size: var(--text_xs);
+      letter-spacing: 0.08em;
+    }
+
+    .module_grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      column-gap: 24px;
+    }
+
+    .module_grid > .channel_label {
+      grid-column: 1 / -1;
+    }
+
+    .module_half {
+      grid-column: span 3;
+    }
+
+    .module_two_thirds {
+      grid-column: span 4;
+    }
+
+    .module_third {
+      grid-column: span 2;
+    }
+
+    .module_stack {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 16px;
+    }
+
+    .terminal {
+      padding: 16px 20px;
+      border: var(--border);
+      background:
+        linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 22px,
+        var(--paper_2);
+      font-size: var(--text_md);
+      line-height: 1.65;
+    }
+
+    .terminal_command,
+    .terminal_output {
+      display: block;
+    }
+
+    .terminal_command {
+      color: var(--mute);
+    }
+
+    .terminal_prompt {
+      margin-right: 8px;
+      color: var(--signal);
+    }
+
+    .info_table {
+      margin: 0;
+      padding-left: 18px;
+      font-size: var(--text_sm);
+      line-height: 1.6;
+    }
+
+    .info_table_row {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: var(--border_dotted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .info_table_row:last-child {
+      border-bottom: 0;
+    }
+
+    .info_table_label {
+      color: var(--mute);
+    }
+
+    .info_table_value {
+      margin: 0;
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .status_box {
+      display: grid;
+      align-content: space-between;
+      gap: 12px;
+      height: 100%;
+      padding: 14px;
+      border: var(--border);
+    }
+
+    .status_box_header {
+      display: grid;
+      grid-template-columns: 1fr max-content;
+      font-family: var(--pixel_display);
+      font-size: 12px;
+    }
+
+    .status_box_code {
+      color: var(--signal);
+    }
+
+    .meter_label {
+      display: grid;
+      grid-template-columns: 1fr max-content;
+      margin-bottom: 3px;
+      font-size: var(--text_xs);
+      letter-spacing: 0.06em;
+      color: var(--mute);
+    }
+
+    .meter_track {
+      position: relative;
+      height: 18px;
+      border: var(--border);
+    }
+
+    .meter_fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: var(--fill, 0%);
+      background: var(--signal);
+      box-shadow: 0 0 8px var(--signal);
+    }
+
+    .model_viewer {
+      position: relative;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      border: var(--border);
+      overflow: hidden;
+    }
+
+    .model_viewer_short {
+      height: 100%;
+      min-height: 250px;
+    }
+
+    .model_viewer_badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 2;
+      padding: 3px 7px;
+      border: 2px solid var(--signal);
+      border-radius: 2px;
+      background: var(--paper_2);
+      font-size: var(--text_xs);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--signal);
+      pointer-events: none;
+    }
+
+    .note_card {
+      margin: 0;
+      padding: 16px 20px;
+      border: var(--border);
+      background: var(--paper_2);
+      transition: background 0.2s ease;
+    }
+
+    .note_card:hover {
+      background: var(--signal_soft);
+    }
+
+    .note_card_header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: var(--border_dotted);
+    }
+
+    .note_card_byline {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .note_card_avatar {
+      display: grid;
+      place-items: center;
+      width: 50px;
+      height: 50px;
+      border: var(--border_soft);
+      color: var(--mute_2);
+    }
+
+    .note_card_author {
+      font-size: var(--text_sm);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--signal);
+    }
+
+    .note_card_meta {
+      display: grid;
+      grid-auto-flow: column;
+      align-items: center;
+      gap: 6px;
+      font-size: var(--text_xs);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .note_card_meta_separator {
+      color: var(--mute_2);
+    }
+
+    .prose_note {
+      font-size: var(--text_sm);
+      line-height: 1.65;
+    }
+
+    .prose_note p {
+      margin: 0;
+    }
+
+    .level_badge {
+      font-size: var(--text_xs);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--signal);
+    }
+
+    .skeleton_bar {
+      display: block;
+      width: var(--width, 70%);
+      height: 1em;
+      background: var(--rule);
+    }
+
+    .log_box {
+      margin-top: 24px;
+      border: var(--border);
+      background: var(--paper_2);
+      overflow: hidden;
+    }
+
+    .log_entry {
+      display: grid;
+      grid-template-columns: 110px 90px 1fr;
+      gap: 18px;
+      padding: 14px 18px;
+      border-bottom: var(--border_dotted);
+      font-size: var(--text_sm);
+      line-height: 1.55;
+    }
+
+    .log_entry:last-child {
+      border-bottom: 0;
+    }
+
+    .log_entry_time {
+      padding-top: 2px;
+      white-space: nowrap;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .log_entry .level_badge {
+      padding-top: 2px;
+      text-align: center;
+    }
+
+    .log_entry .level_badge::before {
+      content: "[ ";
+      color: var(--mute_2);
+    }
+
+    .log_entry .level_badge::after {
+      content: " ]";
+      color: var(--mute_2);
+    }
+
+    .log_entry_message {
+      min-width: 0;
+      padding-top: 2px;
+    }
+
+    .button_wall {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, 88px);
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .button_slot {
+      display: block;
+      width: 88px;
+      height: 31px;
+      border: var(--border_soft);
+    }
+
     .hero_title_accent,
     .panel_label,
     .hero_eyebrow span,
     .ecg_readout strong,
-    .doc_strip_field_value_highlight {
+    .doc_strip_field_value_highlight,
+    .terminal_prompt,
+    .level_badge,
+    .channel_label_marker::before,
+    .note_card_author,
+    .intro_box em {
       text-shadow: var(--glow_text);
     }
 
     .vital_chip,
     .intro_box,
+    .log_box,
+    .note_card,
+    .model_viewer,
+    .terminal,
     .retry_button,
     .status_bar,
     .doc_strip,
@@ -715,15 +1136,37 @@ const OFFLINE_HTML = `
     @media (max-width: 73em) {
       body[data-shell="dashboard"] {
         grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
         grid-template-areas:
           "status"
-          "doc"
           "main"
           "footer";
       }
 
+      .doc_strip,
       .side_panel {
         display: none;
+      }
+    }
+
+    @media (max-width: 53.25em) {
+      .module_grid {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 32px;
+      }
+
+      .module_grid > .channel_label {
+        margin-bottom: -16px;
+      }
+
+      .module_half,
+      .module_two_thirds,
+      .module_third {
+        grid-column: auto;
+      }
+
+      .hero_typewriter {
+        width: 100%;
       }
     }
 
@@ -737,13 +1180,8 @@ const OFFLINE_HTML = `
         padding: 0 12px;
       }
 
-      .doc_strip {
-        display: none;
-      }
-
       .status_bar {
-        display: flex;
-        justify-content: space-between;
+        grid-template-columns: 1fr auto;
         gap: 8px;
         padding: 8px 12px;
       }
@@ -751,12 +1189,9 @@ const OFFLINE_HTML = `
       .status_bar_left {
         min-width: 0;
         overflow: hidden;
-        white-space: nowrap;
       }
 
-      .status_bar_center,
-      .status_bar_build_tag,
-      .status_bar_right > span {
+      .status_bar_center {
         display: none;
       }
 
@@ -772,15 +1207,64 @@ const OFFLINE_HTML = `
         padding-top: 12px;
       }
 
+      .hero_split {
+        grid-template-columns: 1fr;
+      }
+
+      .hero_typewriter {
+        height: 5.5em;
+      }
+
       .intro_box {
         margin-top: 20px;
         padding: 18px 16px;
       }
 
       .retry_row {
-        flex-direction: column;
-        align-items: flex-start;
+        grid-template-columns: 1fr;
         gap: 8px;
+      }
+
+      .channel_label {
+        gap: 8px;
+        letter-spacing: 0.1em;
+        font-size: var(--text_xs);
+      }
+
+      .channel_label_note {
+        display: none;
+      }
+
+      .info_table_row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+      }
+
+      .info_table_value {
+        text-align: left;
+      }
+
+      .terminal {
+        padding: 16px 14px;
+      }
+
+      .note_card {
+        padding: 14px;
+      }
+
+      .log_entry {
+        grid-template-columns: auto 1fr;
+        gap: 6px 12px;
+        padding: 12px 14px;
+      }
+
+      .log_entry_message {
+        grid-column: 1 / -1;
+      }
+
+      .log_entry .level_badge {
+        padding-top: 0;
+        text-align: left;
       }
     }
 
@@ -818,33 +1302,36 @@ const OFFLINE_HTML = `
   <header class="status_bar" role="banner">
     <div class="status_bar_left">
       <span class="status_bar_dot" aria-hidden="true"></span>
-      ELECTRODES DISCONNECTED · <span class="status_bar_build_tag">v3.5 · down</span>
+      ELECTRODES DISCONNECTED
     </div>
     <div class="status_bar_center">SIGNAL · LOST · LEAD II · -- HZ</div>
-    <div class="status_bar_right">
-      <span>UTC <span data-clock>00:00:00</span></span>
-      <label class="theme_switch" aria-label="Toggle theme">
-        <input type="checkbox" class="theme_switch_input" data-theme-toggle />
-      </label>
-    </div>
+    <div class="status_bar_right">NO MINIMALISM BUTTON :(</div>
   </header>
 
   <div class="doc_strip">
     <div class="doc_strip_field">
       <span class="doc_strip_field_label">SUBJECT</span>
-      <span class="doc_strip_field_value doc_strip_field_value_highlight">001 · CHEZTER VARGAS</span>
+      <span class="doc_strip_field_value doc_strip_field_value_highlight">C-353 · CHEZTER VARGAS</span>
     </div>
     <div class="doc_strip_field">
       <span class="doc_strip_field_label">CLASSIFICATION</span>
-      <span class="doc_strip_field_value">OFFLINE RECORD</span>
+      <span class="doc_strip_field_value">PUBLIC RECORD</span>
     </div>
     <div class="doc_strip_field">
       <span class="doc_strip_field_label">DOCUMENT ID</span>
-      <span class="doc_strip_field_value">CV-2026-0x0000</span>
+      <span class="doc_strip_field_value">CV-2026-0x0001</span>
+    </div>
+    <div class="doc_strip_field">
+      <span class="doc_strip_field_label">VITALS</span>
+      <span class="doc_strip_field_value">FLATLINE</span>
+    </div>
+    <div class="doc_strip_field">
+      <span class="doc_strip_field_label">DEFAULT STATE</span>
+      <span class="doc_strip_field_value">INDIVIDUALLY IDLE</span>
     </div>
     <div class="doc_strip_field">
       <span class="doc_strip_field_label">ORIGIN</span>
-      <span class="doc_strip_field_value">PHL © 2026</span>
+      <span class="doc_strip_field_value">3RR0R: YF29k9A8L9Q= © 2026</span>
     </div>
   </div>
 
@@ -852,23 +1339,33 @@ const OFFLINE_HTML = `
     <div>
       <div class="panel_label">// SUBJECT STATUS</div>
       <div class="vitals_grid">
-        <div class="vital_chip">
-          <div class="vital_chip_label"><i aria-hidden="true"></i>STATUS</div>
-          <div class="vital_chip_value">OFFLINE</div>
-          <div class="vital_chip_bar"></div>
+        <div class="vital_chip vital_chip_yellow">
+          <div class="vital_chip_label"><i aria-hidden="true"></i>CURRENT OBJECTIVE</div>
+          <div class="vital_chip_value">UNAVAILABLE</div>
+          <div class="vital_chip_bar"><i style="--fill:0%"></i></div>
         </div>
         <div class="vital_chip">
-          <div class="vital_chip_label"><i aria-hidden="true"></i>SERVER</div>
-          <div class="vital_chip_value">UNREACHABLE</div>
+          <div class="vital_chip_label"><i aria-hidden="true"></i>CLASSIFICATION</div>
+          <div class="vital_chip_value">ENGINEER</div>
         </div>
         <div class="vital_chip">
-          <div class="vital_chip_label"><i aria-hidden="true"></i>SIGNAL</div>
+          <div class="vital_chip_label"><i aria-hidden="true"></i>SPECIALIZATION</div>
+          <div class="vital_chip_value">BIOMEDICAL</div>
+        </div>
+        <div class="vital_chip vital_chip_cyan">
+          <div class="vital_chip_label"><i aria-hidden="true"></i>EXPERIENCE LEVEL</div>
           <div class="vital_chip_value">NO SIGNAL</div>
-          <div class="vital_chip_bar"></div>
+          <div class="vital_chip_bar"><i style="--fill:0%"></i></div>
         </div>
-        <div class="vital_chip">
+        <div class="vital_chip vital_chip_violet">
+          <div class="vital_chip_label"><i aria-hidden="true"></i>SKILL PROFILE</div>
+          <div class="vital_chip_value">NO SIGNAL</div>
+          <div class="vital_chip_bar"><i style="--fill:0%"></i></div>
+        </div>
+        <div class="vital_chip vital_chip">
           <div class="vital_chip_label"><i aria-hidden="true"></i>AUTO-RETRY</div>
           <div class="vital_chip_value">EVERY 30 SEC</div>
+          <div class="vital_chip_bar"><i style="--fill:100%"></i></div>
         </div>
       </div>
     </div>
@@ -880,38 +1377,178 @@ const OFFLINE_HTML = `
 
   <main class="app_main">
     <section class="hero_intro" id="top">
-      <div class="hero_eyebrow">0x0000 · <span>ELECTRODES DISCONNECTED</span> · LEAD II</div>
-      <h1>CHEZTER'S<br /><span class="hero_title_accent">OFFLINE<span class="hero_title_cursor">_</span></span></h1>
+      <div class="hero_eyebrow">0x0001 · <span>ELECTRODES DISCONNECTED</span> · LEAD II</div>
+      <div class="hero_split">
+        <div class="hero_text_column">
+          <h1>CHEZTER'S<br /><span class="hero_title_accent">OFFLINE<span class="hero_title_cursor">_</span></span></h1>
+          <p class="hero_typewriter">I th[ERR_0x4F]nk I h@ve th!s th//ng wh3re I n33d [REDACTED]ryb0dy t0 th!nk I'm th3 gr3@t3_st,<span
+              class="typewriter_cursor"></span></p>
+        </div>
+        <div class="ascii_portrait" role="img" aria-label="Portrait placeholder">
+          <span class="placeholder_label">PORTRAIT<br />NO SIGNAL</span>
+        </div>
+      </div>
       <div class="intro_box">
-        <div class="panel_label">// TX/RX BUFFER</div>
-        <span class="intro_box_lead">Ahh... Hello there? Well, this is awkward...</span>
-        <p>// If you are seeing this page, that means my server has gone into a coma.</p>
-        <p>// If you don't already know, this website, along with the homelab behind it, is entirely self-hosted on an
-          old laptop turned Fedora server that I have plugged in somewhere in my bedroom.</p>
-        <p>// If you want to leave me a message, or check up on me, feel free to contact me at
-          <code>records [at] cheztervargas [dot] com</code>.</p>
-        <p>// I apologise for the inconvenience, bots and all that.</p>
+        <div class="panel_label">// RECORD LOG</div>
+        <span class="intro_box_lead">Ahh... <em>hello there?</em> well this is quite a predicament you're in.</span>
+        <p> // I am Chezter, though Chez is fine by me. I’ve always held a profound affection for my
+          name--distinct enough to linger, yet simple enough to avoid becoming a curiosity unto r/tragedeigh. In
+          French, it translates to "<em>at the house of</em>." And so, I welcome thee unto this space, for thoust now
+          entered <em>chez moi</em>.
+        </p>
+        <p> // Unfortunately, if you're seeing this, then my home server has disconnected from the internet, rebooted, or something else broke again.
+          Below is a static copy of the homepage, exactly as the live site would have it, except there are no moving parts this time.</p>
+        <p> // Should our paths cross on the wider internet, thou will recognise me as <strong>lecaseus</strong> or
+          <strong>Cheζhire</strong>--spoken as cheshire, but woven with a lowercase zeta--and so I must bid thee
+          farewell for now. Enjoy thine stay, and explore to thy heart's content.
+        </p>
         <div class="retry_row">
           <button type="button" class="retry_button" data-retry>retry now</button>
           <span class="retry_note">// last checked <span data-last-check>just now</span></span>
         </div>
+
       </div>
+    </section>
+
+    <section class="module_grid" id="subject-file">
+      <div class="channel_label"><span
+          class="channel_label_marker"></span><span>CH-01.1</span><strong>SUBJECT&nbsp;FILE</strong><span
+          class="channel_label_note">// a glimpse of who</span></div>
+      <div class="module_two_thirds">
+        <div class="terminal" role="region" aria-label="Subject summary">
+          <span class="terminal_command"><span class="terminal_prompt">$</span> cat ./summary.txt</span>
+          <dl class="info_table">
+            <div class="info_table_row">
+              <dt class="info_table_label">codename</dt>
+              <dd class="info_table_value">lecaseus</dd>
+            </div>
+            <div class="info_table_row">
+              <dt class="info_table_label">function</dt>
+              <dd class="info_table_value">starfighter</dd>
+            </div>
+            <div class="info_table_row">
+              <dt class="info_table_label">allegiance</dt>
+              <dd class="info_table_value">indieweb</dd>
+            </div>
+            <div class="info_table_row">
+              <dt class="info_table_label">threat level</dt>
+              <dd class="info_table_value">★ ★ ★</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+      <div class="module_third">
+        <div class="status_box" role="group" aria-label="Status meters">
+          <div class="status_box_header"><span>STATUS</span><span class="status_box_code">501</span></div>
+          <div class="meter">
+            <div class="meter_label"><span>SANITY</span><span>-%</span></div>
+            <div class="meter_track"><i class="meter_fill" style="--fill: 0%"></i></div>
+          </div>
+          <div class="meter">
+            <div class="meter_label"><span>DOOMSCROLLING</span><span>-%</span></div>
+            <div class="meter_track"><i class="meter_fill" style="--fill: 0%"></i></div>
+          </div>
+          <div class="meter">
+            <div class="meter_label"><span>SLEEPY</span><span>-%</span></div>
+            <div class="meter_track"><i class="meter_fill" style="--fill: 0%"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="module_grid" id="specimen-and-transmission">
+      <div class="channel_label"><span class="channel_label_marker"></span><span>CH-01.2</span><strong>INCOMING
+          TRANSMISSION</strong><span class="channel_label_note">// no rotating while offline</span></div>
+      <div class="module_half">
+        <div class="model_viewer model_viewer_short">
+          <span class="model_viewer_badge">SPECIMEN.CHEZ.SKULL</span>
+          <span class="placeholder_label">NO MODEL LOADED</span>
+        </div>
+      </div>
+      <div class="module_half module_stack">
+        <article class="note_card">
+          <div class="note_card_header">
+            <span class="note_card_byline">
+              <span class="note_card_avatar" aria-hidden="true">//</span>
+              <span class="note_card_author">@chezter</span>
+            </span>
+            <span class="note_card_meta">
+              <span class="level_badge">offline</span>
+              <span class="note_card_meta_separator" aria-hidden="true">·</span>
+              <span>-- --- ----</span>
+            </span>
+          </div>
+          <div class="prose_note">
+            <p>// My notes are kept on the server, so it can't be shown while the server is down. That also goes for all my
+              other content so nothing can really be loaded onto this static page.</p>
+          </div>
+        </article>
+        <div class="ecg ecg_framed" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 84" preserveAspectRatio="none">
+            <path d="M0 42L400 42" />
+          </svg>
+          <div class="ecg_readout"><strong>SIGNAL</strong> FLAT</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="log">
+      <div class="channel_label"><span class="channel_label_marker"></span><span>CH-01.3</span><strong>LATEST
+          ENTRIES</strong><span class="channel_label_note">// not loaded while offline</span></div>
+      <div class="log_box">
+        <div class="log_entries">
+          <div class="log_entry">
+            <div class="log_entry_time">-- --- ----</div>
+            <div class="level_badge">----</div>
+            <div class="log_entry_message"><span class="skeleton_bar" style="--width: 82%"></span></div>
+          </div>
+          <div class="log_entry">
+            <div class="log_entry_time">-- --- ----</div>
+            <div class="level_badge">----</div>
+            <div class="log_entry_message"><span class="skeleton_bar" style="--width: 64%"></span></div>
+          </div>
+          <div class="log_entry">
+            <div class="log_entry_time">-- --- ----</div>
+            <div class="level_badge">----</div>
+            <div class="log_entry_message"><span class="skeleton_bar" style="--width: 74%"></span></div>
+          </div>
+          <div class="log_entry">
+            <div class="log_entry_time">-- --- ----</div>
+            <div class="level_badge">----</div>
+            <div class="log_entry_message"><span class="skeleton_bar" style="--width: 58%"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="buttons">
+      <div class="channel_label"><span class="channel_label_marker"></span><span>CH-01.4</span><strong>88x31
+          BUTTONS</strong><span class="channel_label_note">// the wall of buttons</span></div>
+      <ul class="button_wall" aria-hidden="true">
+        <li><span class="button_slot"></span></li>
+        <li><span class="button_slot"></span></li>
+        <li><span class="button_slot"></span></li>
+        <li><span class="button_slot"></span></li>
+        <li><span class="button_slot"></span></li>
+        <li><span class="button_slot"></span></li>
+        <li><span class="button_slot"></span></li>
+        <li><span class="button_slot"></span></li>
+        <li><span class="button_slot"></span></li>
+        <li><span class="button_slot"></span></li>
+      </ul>
     </section>
   </main>
 
-  <nav class="nav_panel" aria-hidden="Channels">
+  <nav class="nav_panel" aria-hidden="true">
     <div class="panel_label">// CHANNELS (NO CARRIER)</div>
-    <div class="nav_channels" aria-hidden="true">
-      <span class="nav_link"><span class="nav_link_index">CH-01</span><span class="nav_link_label">HOME/</span></span>
+    <div class="nav_channels">
+      <span class="nav_link is_active"><span class="nav_link_index">CH-01</span><span class="nav_link_label">HOME/</span></span>
       <span class="nav_link"><span class="nav_link_index">CH-02</span><span class="nav_link_label">ABOUT/</span></span>
       <span class="nav_link"><span class="nav_link_index">CH-03</span><span class="nav_link_label">BLOG/</span></span>
       <span class="nav_link"><span class="nav_link_index">CH-04</span><span class="nav_link_label">NOTES/</span></span>
-      <span class="nav_link"><span class="nav_link_index">CH-05</span><span class="nav_link_label">PROJECTS/</span></span>
-      <span class="nav_link"><span class="nav_link_index">CH-06</span><span class="nav_link_label">BOOKMARKS/</span></span>
-      <span class="nav_link"><span class="nav_link_index">CH-07</span><span class="nav_link_label">GUESTBOOK/</span></span>
-      <span class="nav_link"><span class="nav_link_index">CH-08</span><span class="nav_link_label">CONTACT/</span></span>
-      <span class="nav_link"><span class="nav_link_index">CH-09</span><span class="nav_link_label">SITEMAP/</span></span>
-      <span class="nav_link"><span class="nav_link_index">CH-10</span><span class="nav_link_label">PRIVACY/</span></span>
+      <span class="nav_link"><span class="nav_link_index">CH-05</span><span class="nav_link_label">PHOTOS/</span></span>
+      <span class="nav_link"><span class="nav_link_index">CH-06</span><span class="nav_link_label">CONTACT/</span></span>
+      <span class="nav_link"><span class="nav_link_index">CH-07</span><span class="nav_link_label">MORE/</span></span>
     </div>
     <div class="webring_list">
       <div class="panel_label">// WEBRINGS</div>
@@ -983,16 +1620,6 @@ const OFFLINE_HTML = `
   </div>
 
   <script>
-    // Self-contained, no /shared.js or /styles.css imports. If this page is being
-    // served, the origin those live on is probably unreachable.
-    const theme_checkbox = document.querySelector('[data-theme-toggle]');
-    theme_checkbox.checked = document.documentElement.getAttribute('data-theme') === 'dark';
-    theme_checkbox.addEventListener('change', () => {
-      const next_theme = theme_checkbox.checked ? 'dark' : 'light';
-      document.documentElement.setAttribute('data-theme', next_theme);
-      localStorage.setItem('cv.theme', next_theme);
-    });
-
     const pad = number => String(number).padStart(2, '0');
     const tick_clock = () => {
       const now = new Date();
@@ -1002,12 +1629,12 @@ const OFFLINE_HTML = `
     tick_clock();
     setInterval(tick_clock, 1000);
 
-    // The worker answers non-html requests with a 503 while the origin is down,
-    // so a 2xx here means the real site is back.
+    // Same URL the guestbook fetches, so a 2xx means the origin answered properly. While it is down the worker
+    // answers every non-html request with a 503.
     const last_check_el = document.querySelector('[data-last-check]');
     const probe_origin = async () => {
       try {
-        const response = await fetch('/api/messages', { cache: 'no-store' });
+        const response = await fetch('/api/messages?page=guestbook', { cache: 'no-store' });
         if (response.ok) location.reload();
       } catch {}
       const now = new Date();

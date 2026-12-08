@@ -173,11 +173,6 @@
     letter-spacing: 0.1em;
   }
 
-  .section_head_note,
-  .channel_label_note {
-    display: none;
-  }
-
   .prose_page {
     text-align: left;
   }

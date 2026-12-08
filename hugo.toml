@@ -49,6 +49,12 @@ disableKinds = ["taxonomy", "term"]
   mediaType = "application/atom+xml"
   isPlainText = true
 
+[outputFormats.SearchIndex]
+  baseName = "search"
+  mediaType = "application/json"
+  isPlainText = true
+  notAlternative = true
+
 [outputs]
   home = ["HTML", "RSS"]
   

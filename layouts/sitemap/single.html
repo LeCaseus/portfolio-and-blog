@@ -18,6 +18,20 @@
   <ul class="menu_list">
     {{ range site.Pages.ByParam "docid" }}
     {{ if or (not .Params.docid) (le .Params.docid $.Params.docid) }}{{ continue }}{{ end }}
+    {{ if eq .Params.docid "CV-2026-0x0010" }}
+    <li>
+      <a class="menu_item" href="https://portfolio.cheztervargas.com/" target="_blank" rel="noopener"
+        data-umami-event="outbound-link" data-umami-event-target="portfolio">
+        <span class="menu_item_index">CH-09</span>
+        <span>
+          <span class="menu_item_label">PORTFOLIO/</span>
+          <span class="menu_item_description">A biomedical engineering graduate, where embedded systems are the field I
+            enjoy the most, especially when they end up helping in healthcare.</span>
+        </span>
+        <span class="menu_item_arrow" aria-hidden="true">→</span>
+      </a>
+    </li>
+    {{ end }}
     <li>
       <a class="menu_item" href="{{ .RelPermalink }}">
         <span class="menu_item_index">{{ index (split .Params.statusline " ") 0 }}</span>
