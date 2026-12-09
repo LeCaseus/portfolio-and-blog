@@ -1,4 +1,8 @@
 content/posts/
 content/notes/
 content/photos/
-layouts/**/*.json
+layouts/
+public/
+resources/
+static/vendor/
+static/assets/

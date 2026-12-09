@@ -68,7 +68,10 @@ export function init_message_form({ page, form, success_text }) {
   const set_status = (text, kind) => {
     status_element.textContent = text;
     status_element.classList.toggle("message_form_status_ok", kind === "ok");
-    status_element.classList.toggle("message_form_status_error", kind === "err");
+    status_element.classList.toggle(
+      "message_form_status_error",
+      kind === "err",
+    );
   };
 
   message_input.addEventListener("input", update_count);

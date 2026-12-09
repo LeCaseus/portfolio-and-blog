@@ -14,11 +14,6 @@ disableKinds = ["taxonomy", "term"]
   class = "u-like-of"
   emoji = "❤️"
 
-[params.note_kinds.bookmark]
-  label = "bookmarked"
-  class = "u-bookmark-of"
-  emoji = "🔖"
-
 [params.note_kinds.reply]
   label = "replying to"
   class = "u-in-reply-to"

@@ -1,0 +1,9 @@
+{{- $classes := dict "reply" "u-in-reply-to" "quote" "u-repost-of" "like" "u-like-of" -}}
+{{- $class := index $classes .Title -}}
+{{- if $class -}}
+<a href="{{ .Destination | safeURL }}" class="{{ $class }}">{{ .Text | safeHTML }}</a>
+{{- else if .Title -}}
+<a href="{{ .Destination | safeURL }}" title="{{ .Title }}">{{ .Text | safeHTML }}</a>
+{{- else -}}
+<a href="{{ .Destination | safeURL }}">{{ .Text | safeHTML }}</a>
+{{- end -}}

@@ -643,7 +643,7 @@ a {
   animation: pulse 1.8s ease-out infinite;
 }
 
-/* ---------- crt overlay ---------- */
+/* ---------- overlays ---------- */
 
 .crt_overlay {
   position: fixed;
@@ -718,6 +718,13 @@ a {
   60% {
     background-position: 0 2px;
   }
+}
+
+#snowfall {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 500;
 }
 
 /* ---------- page grid ---------- */
@@ -1677,8 +1684,7 @@ body[data-shell="dashboard"] {
 .level_badge[data-lvl="note"] {
   color: var(--mute);
 }
-.level_badge[data-lvl="article"],
-.level_badge[data-lvl="bookmark"] {
+.level_badge[data-lvl="article"] {
   color: var(--yellow);
 }
 .level_badge[data-lvl="like"] {
