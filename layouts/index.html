@@ -121,12 +121,13 @@
       ENTRIES</strong><span class="channel_label_note">// recent blogs and notes</span></div>
   <div class="log_box">
     <div class="log_entries">
-      {{ range first 12 ((where .Site.RegularPages "Section" "in" (slice "posts" "notes")).ByDate.Reverse) }}
+      {{ range first 12 ((where .Site.RegularPages "Section" "in" (slice "posts" "notes" "photos")).ByDate.Reverse) }}
       {{ $is_post := eq .Section "posts" }}
-      {{ $lvl := cond $is_post "article" (cond (not .Params.source_url) .Params.lvl (partial "note-kind-key.html" .)) }}
+      {{ $is_photo := eq .Section "photos" }}
+      {{ $lvl := cond $is_post "article" (cond $is_photo "image" (cond (not .Params.source_url) .Params.lvl (partial "note-kind-key.html" .))) }}
       {{ $summary := .Params.summary | default (.Description | default "") }}
-      {{ $msg := cond $is_post (cond $summary (printf "%s: %s" (.Title | upper) $summary) .Title) (.Content | plainify |
-      htmlUnescape) | truncate 200 }}
+      {{ $body := .Content | plainify | htmlUnescape }}
+      {{ $msg := cond $is_post (cond $summary (printf "%s: %s" (.Title | upper) $summary) .Title) (cond (and $is_photo (not (trim $body " \n"))) .Title $body) | truncate 200 }}
       <div class="log_entry">
         <div class="log_entry_time" data-iso='{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}'
           title='{{ .Date.Format "2 January 2006, 15:04" }}'>{{ .Date.Format "2 Jan 2006" }}</div>

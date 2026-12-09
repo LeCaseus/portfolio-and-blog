@@ -1696,6 +1696,9 @@ body[data-shell="dashboard"] {
 .level_badge[data-lvl="quote"] {
   color: var(--ink);
 }
+.level_badge[data-lvl="image"] {
+  color: var(--red);
+}
 
 [data-category="census"] {
   --category_colour: var(--signal);

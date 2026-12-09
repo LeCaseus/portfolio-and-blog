@@ -25,6 +25,7 @@
     <time class="dt-published photo_date" datetime='{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}'>
       {{ .Date.Format "2 January 2006" }}
     </time>
+    {{ partial "author-card.html" . }}
     {{ with .Content }}<div class="e-content prose prose_page links_solid">{{ . }}</div>{{ end }}
     <a class="u-url" href="{{ .Permalink }}" hidden>{{ .Permalink }}</a>
   </article>

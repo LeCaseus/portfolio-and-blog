@@ -5,5 +5,5 @@ description = "I understand what you're saying, and your comments are valuable, 
 docid = "CV-2026-0x0005"
 statusline = "CH-05 · PHOTOS"
 classification = "PHOTOS"
-outputs = ["html", "atom"]
+outputs = ["html", "rss", "atom"]
 +++

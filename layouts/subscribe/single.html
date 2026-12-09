@@ -7,8 +7,8 @@
     <div class="panel_label">// RECORD LOG</div>
     <p>
       Take one... Take two... Take all if you prefer it that way? Here are my different RSS and Atom Feeds for your
-      personal use. I don't mainly encourage Atom since I only use that for my automated POSSE syndication to another
-      silo, but if you prefer that, then I'm not one to stop you.
+      personal use. I don't mainly encourage Atom since I only use that for my automated POSSE syndication to other
+      silos, but if you prefer that or use a legacy aggregator, then I'm not one to stop you.
     </p>
   </div>
 </section>
@@ -17,13 +17,15 @@
 (dict "id" "firehose-rss" "name" "firehose" "page" site.Home "format" "rss")
 (dict "id" "blog-rss" "name" "blog" "page" (site.GetPage "/posts") "format" "rss")
 (dict "id" "notes-rss" "name" "notes" "page" (site.GetPage "/notes") "format" "rss")
+(dict "id" "photos-rss" "name" "photos" "page" (site.GetPage "/photos") "format" "rss")
 (dict "id" "blog-atom" "name" "blog" "page" (site.GetPage "/posts") "format" "atom")
+(dict "id" "notes-atom" "name" "notes" "page" (site.GetPage "/notes") "format" "atom")
 (dict "id" "photos-atom" "name" "photos" "page" (site.GetPage "/photos") "format" "atom")
 }}
 
 <section id="feeds">
   <div class="channel_label"><span class="channel_label_marker"></span><span>CH-14.1</span><strong>FEEDS</strong><span
-      class="channel_label_note">// five ways to follow along</span></div>
+      class="channel_label_note">// seven ways to follow along</span></div>
   <div class="terminal terminal_flush" role="region" aria-label="Feeds terminal">
     <span class="terminal_command"><span class="terminal_prompt">$</span> ls -GlAh ./feeds</span>
     <span class="terminal_output">total 0</span>
@@ -45,9 +47,11 @@
       <h2 class="command_heading">cat ./README.md</h2>
       <p>A feed is a plain file that lists what I've published, newest first. A feed reader checks it for you and shows
         anything new, so nothing needs to remind you that I exist.</p>
-      <p>If you only want one, take the firehose. It carries blog posts and notes together, which is everything I
-        publish except photos. The blog feed holds only the long posts and the notes feed only the short ones. Each
-        entry comes with its full text, so your reader shouldn't need to send you here to finish reading.</p>
+      <p>If you only want one, take the <a href="https://indieweb.org/firehose" target="_blank" rel="noopener"
+          data-umami-event="outbound-link" data-umami-event-target="indieweb-firehose">firehose</a>. It carries blog
+        posts, notes and photos together, which is everything I publish. The blog, notes and photos feeds each hold
+        only their own kind. Each entry comes with its full text and images, so your reader shouldn't need to send you
+        here to finish reading.</p>
       <p>New to feeds? Paste one of the links above into your reader's add-feed box. Most readers will also find the
         right feed on their own if you give them cheztervargas.com instead.</p>
       <p>I read mine through Miniflux, which runs on the same laptop as this site. If a feed stops updating, the laptop
@@ -71,8 +75,16 @@
           <dd class="info_table_value">notes</dd>
         </div>
         <div class="info_table_row">
+          <dt class="info_table_label">photos.rss</dt>
+          <dd class="info_table_value">photos</dd>
+        </div>
+        <div class="info_table_row">
           <dt class="info_table_label">blog.atom</dt>
           <dd class="info_table_value">posts, for syndication</dd>
+        </div>
+        <div class="info_table_row">
+          <dt class="info_table_label">notes.atom</dt>
+          <dd class="info_table_value">notes, for syndication</dd>
         </div>
         <div class="info_table_row">
           <dt class="info_table_label">photos.atom</dt>
