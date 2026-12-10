@@ -2,20 +2,20 @@ const config = {
   layers: [
     {
       colour: "#8d90b7",
-      density: 75,
+      density: 50,
     },
     {
-      density: 25,
+      density: 15,
       image: "/assets/snowflake.png",
       rotate: true,
       size: {
-        min: 10,
-        max: 10,
+        min: 8,
+        max: 12,
       },
       mode: "image",
     },
     {
-      density: 75,
+      density: 50,
     },
   ],
 };
