@@ -48,12 +48,13 @@
   </footer>
 </article>
 
-{{ partial "comments.html" (dict "messagePage" (printf "blog/%s" .Slug) "targetUrl" .Permalink "title" .Title) }}
+{{ end }}
 
+{{ define "discussion" }}
+{{ partial "discussion.html" (dict "messagePage" (printf "blog/%s" .Slug) "targetUrl" .Permalink) }}
 {{ end }}
 
 {{ define "scripts" }}
 <script type="module" src="/blog-list.js"></script>
-<script type="module" src="/comments.js"></script>
 <script type="module" src="/reaction.js"></script>
 {{ end }}

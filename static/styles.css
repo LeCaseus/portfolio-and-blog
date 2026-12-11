@@ -2358,12 +2358,6 @@ body[data-shell="dashboard"] {
   color: var(--signal);
 }
 
-.message_entry_kind {
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--signal);
-}
-
 .message_entry_date {
   margin-left: auto;
   color: var(--mute_2);
@@ -2373,6 +2367,7 @@ body[data-shell="dashboard"] {
   margin: 0;
   font-size: var(--text_sm);
   line-height: 1.55;
+  overflow-wrap: anywhere;
 }
 
 .message_entry_reply {
@@ -2397,26 +2392,61 @@ body[data-shell="dashboard"] {
   color: var(--mute);
 }
 
-#comments .message_list {
+.message_entry_time {
+  color: var(--mute_2);
+}
+
+.message_entry_avatar {
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+  border: var(--border_soft);
+  vertical-align: middle;
+  object-fit: cover;
+}
+
+.message_form_trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.scroll_dock {
+  position: sticky;
+  bottom: 16px;
+  z-index: 30;
+  height: 0;
+}
+
+.scroll_dock .action_button {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  background: var(--paper_2);
+}
+
+#discussion .message_list {
   margin: 0;
 }
 
-#comments .message_entry {
+#discussion .message_entry {
   padding: 14px 18px;
   border-top: 0;
-  border-bottom: var(--border_dotted);
+  border-bottom: 0;
 }
 
-#comments .empty_message {
+#discussion .empty_message {
   padding-inline: 18px;
 }
 
-#comments .message_form {
+#discussion .message_form {
   margin: 0;
   padding: 18px;
 }
 
-#comments .prose_page {
+#discussion .prose_page {
   margin-top: 16px;
 }
 
@@ -3106,7 +3136,6 @@ body[data-shell="dashboard"] {
 .post_meta_tag,
 .ecg_bpm,
 .ecg_rhythm,
-.message_entry_kind,
 .message_entry_reply_label,
 .menu_item:hover .menu_item_index,
 .menu_item:hover .menu_item_label,

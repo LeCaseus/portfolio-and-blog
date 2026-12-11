@@ -31,11 +31,12 @@
   </div>
 </section>
 
-{{ partial "comments.html" (dict "messagePage" (printf "notes/%s" .Slug) "targetUrl" .Permalink "title" .Title) }}
+{{ end }}
 
+{{ define "discussion" }}
+{{ partial "discussion.html" (dict "messagePage" (printf "notes/%s" .Slug) "targetUrl" .Permalink) }}
 {{ end }}
 
 {{ define "scripts" }}
-<script type="module" src="/comments.js"></script>
 <script type="module" src="/notes.js"></script>
 {{ end }}

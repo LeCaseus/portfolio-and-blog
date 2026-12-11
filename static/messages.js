@@ -2,6 +2,17 @@ import { escape_html, render_link } from "/shared.js";
 
 const messages_endpoint = "/api/messages";
 
+let message_token = "";
+
+async function refresh_message_token() {
+  try {
+    const response = await fetch(`${messages_endpoint}/token`, {
+      cache: "no-store",
+    });
+    if (response.ok) message_token = (await response.json()).token ?? "";
+  } catch {}
+}
+
 export function parse_server_timestamp(server_timestamp) {
   return new Date(`${server_timestamp.replace(" ", "T")}Z`);
 }
@@ -16,19 +27,21 @@ export function format_message_date(server_timestamp) {
   });
 }
 
+export function render_reply(entry) {
+  if (!entry.reply_message) return "";
+  return `
+    <div class="message_entry_reply">
+      <span class="message_entry_reply_label">↳ reply</span>
+      <p>${escape_html(entry.reply_message)}</p>
+    </div>`;
+}
+
 export function render_message(entry) {
   const display_name = entry.name?.trim()
     ? escape_html(entry.name.trim())
     : "anonymous";
   const website_html = render_link(entry.website);
-  const reply_html = entry.reply_message
-    ? `
-    <div class="message_entry_reply">
-      <span class="message_entry_reply_label">↳ reply</span>
-      <p>${escape_html(entry.reply_message)}</p>
-    </div>`
-    : "";
-
+  const reply_html = render_reply(entry);
   return `
     <li class="message_entry">
       <div class="message_entry_header">
@@ -50,7 +63,13 @@ export async function fetch_messages(page) {
   return response.json();
 }
 
-export function init_message_form({ page, form, success_text }) {
+export function init_message_form({
+  page,
+  form,
+  published_text,
+  held_text,
+  on_published,
+}) {
   const message_input = form.elements.message;
   const submit_button = form.querySelector('[type="submit"]');
   const status_element = form.querySelector('[role="status"]');
@@ -75,7 +94,7 @@ export function init_message_form({ page, form, success_text }) {
   };
 
   message_input.addEventListener("input", update_count);
-
+  refresh_message_token();
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -90,6 +109,8 @@ export function init_message_form({ page, form, success_text }) {
       website: field_value("website") || undefined,
       message,
       page,
+      token: message_token || undefined,
+      fax: form.elements.fax.value,
     };
 
     submit_button.disabled = true;
@@ -108,6 +129,7 @@ export function init_message_form({ page, form, success_text }) {
       }
 
       if (!response.ok) {
+        if (response.status === 400) refresh_message_token();
         const error_body = await response.json().catch(() => null);
         set_status(
           error_body?.message || "something didn't go through — try again.",
@@ -116,9 +138,15 @@ export function init_message_form({ page, form, success_text }) {
         return;
       }
 
+      const { status } = await response.json();
       form.reset();
       update_count();
-      set_status(success_text, "ok");
+      if (status === "approved") {
+        set_status(published_text, "ok");
+        on_published();
+        return;
+      }
+      set_status(held_text, "ok");
     } catch {
       set_status("couldn't reach the server — try again in a bit.", "err");
     } finally {

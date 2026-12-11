@@ -1,7 +1,7 @@
 {{ define "main" }}
 
 <section class="hero_intro" id="top" data-screen-label="15 Privacy">
-  <div class="hero_eyebrow">0x0015 · <span>ELECTRODES CONNECTED</span> · LEAD II · EFFECTIVE 2026-12-03 · v1.6</div>
+  <div class="hero_eyebrow">0x0015 · <span>ELECTRODES CONNECTED</span> · LEAD II · EFFECTIVE 2026-12-11 · v1.7</div>
   <h1>PRIVACY<br /><span class="hero_title_accent">POLICY<span class="hero_title_cursor">_</span></span></h1>
   <div class="intro_box links_underline">
     <div class="panel_label">// RECORD LOG</div>
@@ -32,16 +32,17 @@
     </p>
     <p>
       <strong>guestbook and post comments.</strong> name and website are optional. message is required. name,
-      website and message appear publicly once i approve the entry. your IP is hashed the same way as above, to
-      enforce a limit of five submissions per hour across the guestbook and all comments combined. nothing goes
-      live until i've read it.
+      website and message appear publicly. most go live straight away, and anything that looks like spam, such as a
+      link in the message, waits until i've read it. your IP is hashed the same way as above, to
+      enforce a limit of five submissions per hour across the guestbook and all comments combined. the form also
+      fetches a short-lived signed token so i can tell a person from a script, which isn't stored.
     </p>
     <p>
       <strong>incoming webmentions.</strong> if another page on the web links here and sends a webmention, my
       server fetches that page to verify the link is real, then stores the source URL, the kind of mention (reply,
-      like, repost, mention), whatever the page publicly marks up about its author (name, profile URL), and up to
-      280 characters of its text. nothing appears on the site until i approve it. IP is hashed, ten per hour
-      limit.
+      like, repost, mention), whatever the page publicly marks up about its author (name, profile URL, photo URL), and up to
+      280 characters of its text. likes and reposts appear once the source page checks out, and so do replies and
+      mentions unless they look like spam, which wait for me. IP is hashed, ten per hour limit.
     </p>
     <p>
       <strong>shell preference.</strong> whether the page chrome is switched on or off is stored only in your
@@ -85,6 +86,11 @@
     <p>
       <strong>crowdsec</strong> runs alongside the server for intrusion prevention. self-hosted, so the data
       stays on my hardware.
+    </p>
+    <p>
+      <strong>sender photos.</strong> a webmention can carry its author's profile photo. your browser loads it
+      straight from the sender's site, so that site can see your visit. i send no referrer with it, and photos that
+      aren't https are never shown.
     </p>
     <p>
       analytics, reactions, guestbook, comments and webmentions all run on hardware i own. that data doesn't

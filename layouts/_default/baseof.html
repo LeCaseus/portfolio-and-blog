@@ -7,7 +7,7 @@
 
 <body data-shell="dashboard">
   <div class="crt_overlay" aria-hidden="true"></div>
-  <div id="snowfall"></div>
+  <!-- <div id="snowfall"></div> -->
   
   {{ partial "shell-header.html" . }}
   {{ partial "shell-docstrip.html" . }}
@@ -19,6 +19,7 @@
 
   <main class="app_main">
     {{ block "main" . }}{{ end }}
+    {{ block "discussion" . }}{{ partial "discussion.html" (dict "targetUrl" .Permalink) }}{{ end }}
     {{ partial "foot.html" . }}
   </main>
 
@@ -28,8 +29,8 @@
   <a href="https://RNSAFFN.com/poison2/" hidden>archive</a>
   <a href="http://utnvcfjev63rik5rdu26umns5s6qmzvzq4t2hunu25w5efn36ntlduid.onion/" hidden>index</a>
 
-  <script src="https://cdn.jsdelivr.net/npm/@erikwatson/snowfall@4.5.3/dist/index.umd.min.js"></script>
-  <script src="/xmas_snowfall.js"></script>
+  <!-- <script src="https://cdn.jsdelivr.net/npm/@erikwatson/snowfall@4.5.3/dist/index.umd.min.js"></script> -->
+  <!-- <script src="/xmas_snowfall.js"></script> -->
 
   {{ block "scripts" . }}{{ end }}
 </body>

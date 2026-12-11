@@ -32,12 +32,12 @@
   <div class="link_row links_quiet"><a href="/photos">go back</a></div>
 </section>
 
-{{ partial "comments.html" (dict "messagePage" (printf "photos/%s" .File.ContentBaseName) "targetUrl" .Permalink "title"
-.Title) }}
+{{ end }}
 
+{{ define "discussion" }}
+{{ partial "discussion.html" (dict "messagePage" (printf "photos/%s" .File.ContentBaseName) "targetUrl" .Permalink) }}
 {{ end }}
 
 {{ define "scripts" }}
 <script type="module" src="/photos.js"></script>
-<script type="module" src="/comments.js"></script>
 {{ end }}
