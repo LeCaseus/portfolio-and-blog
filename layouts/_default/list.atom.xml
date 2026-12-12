@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 {{- $items := .RegularPages.ByDate.Reverse -}}
+{{- if eq .Section "notes" -}}
+  {{- $items = where $items "Params.source_url" "eq" nil -}}
+{{- end -}}
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>{{ .Title | htmlEscape }}</title>
   {{ with .Description }}<subtitle>{{ . | htmlEscape }}</subtitle>{{ end }}

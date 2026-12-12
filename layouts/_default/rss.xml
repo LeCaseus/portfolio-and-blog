@@ -1,6 +1,8 @@
 {{- $items := .RegularPages -}}
 {{- if .IsHome -}}
   {{- $items = where site.RegularPages "Section" "in" site.Params.mainSections -}}
+{{- else if eq .Section "notes" -}}
+  {{- $items = where $items "Params.source_url" "eq" nil -}}
 {{- end -}}
 {{ partial "rss-feed.xml" (dict
   "title" .Title
